@@ -63,15 +63,25 @@ layout: default
 
 # Révéler progressivement
 
+Combien de billets faut-il vendre pour couvrir les frais du concert ?
+
+<div class="mt-10 text-2xl leading-loose">
 <v-clicks>
 
-- Poser le contexte.
-- Montrer les éléments un par un.
-- Faire apparaître la conclusion.
+- Location de la salle · **180 €**
+- Prix du billet · **12 €**
+- Seuil de rentabilité · 180 ÷ 12 = **15 billets**
 
 </v-clicks>
+</div>
 
-<div v-after class="mt-4 deck-accent-text">Ce texte apparaît au même clic que la conclusion.</div>
+<div v-after class="mt-8 deck-accent-text text-2xl font-semibold">Dès le 16ᵉ billet, la soirée dégage un bénéfice.</div>
+
+<!--
+- Hypothèse → location comme seul coût
+- [click] Frais fixes → [click] recette par billet
+- [click] Équilibre à 15 → premier bénéfice à 16
+-->
 
 ---
 layout: default
@@ -79,13 +89,26 @@ layout: default
 
 # Faire apparaître et remplacer
 
-<p v-click="[1, 3]">Cette explication est visible aux clics 1 et 2, puis disparaît.</p>
+Comment évolue la disponibilité de la dernière place ?
 
-<v-switch>
-  <template #1><div class="rounded deck-panel p-5">Étape 1 · Observer</div></template>
-  <template #2><div class="rounded deck-panel p-5">Étape 2 · Comprendre</div></template>
-  <template #3><div class="rounded deck-panel p-5">Étape 3 · Agir</div></template>
-</v-switch>
+<div class="mt-14 text-center">
+  <div class="text-xl">Concert du vendredi · 20 h</div>
+  <div class="my-6 text-5xl font-bold">
+    <v-switch>
+      <template #0>1 place disponible</template>
+      <template #1><span class="deck-warning">Place réservée</span></template>
+      <template #2><span class="deck-warning">Paiement en cours</span></template>
+      <template #3><span class="deck-accent-text">Concert complet</span></template>
+    </v-switch>
+  </div>
+  <div v-click="[1, 3]" class="text-xl">Vente suspendue le temps de valider la commande.</div>
+</div>
+
+<!--
+- Dernière place → un seul acheteur à la fois
+- [click] Réservation temporaire → [click] paiement
+- [click] Achat confirmé → disparition du message d’attente
+-->
 
 ---
 layout: default
@@ -94,11 +117,26 @@ clicks: 2
 
 # Déplacer pour expliquer
 
-<div class="mt-16 flex items-center gap-14">
-  <div v-motion :initial="{ x: -50, opacity: 0 }" :enter="{ x: 0, opacity: 1 }" :click-1="{ x: 100 }" :click-2="{ x: 200 }" class="rounded deck-accent-block px-5 py-3">Une idée</div>
+Suivez le billet depuis la commande jusqu’à l’entrée en salle.
+
+<div class="mx-auto mt-24 w-[810px]">
+  <div class="grid grid-cols-3 text-center text-xl font-semibold">
+    <span>Billetterie</span><span>Boîte de réception</span><span>Contrôle à l’entrée</span>
+  </div>
+  <div class="mx-auto my-6 flex w-[540px] items-center justify-between deck-accent-text">
+    <span class="h-3 w-3 rounded-full bg-current" /><span class="h-0.5 flex-1 bg-current" />
+    <span class="h-3 w-3 rounded-full bg-current" /><span class="h-0.5 flex-1 bg-current" />
+    <span class="h-3 w-3 rounded-full bg-current" />
+  </div>
+  <div v-motion :initial="{ x: 0 }" :click-1="{ x: 270 }" :click-2="{ x: 540 }" class="ml-[55px] w-[160px] flex items-center justify-center gap-3 rounded deck-accent-block py-4 font-semibold">
+    <carbon-ticket class="text-2xl" aria-hidden="true" /> Billet A12
+  </div>
 </div>
 
-<p class="mt-28 opacity-70">Avancer dans la slide pour déplacer l’objet à chaque étape.</p>
+<!--
+- Billet unique → suivre son identifiant
+- [click] Envoi par courriel → [click] scan à l’entrée
+-->
 
 ---
 layout: default
@@ -118,9 +156,18 @@ transition: view-transition
 
 # View Transition · avant
 
-<div style="view-transition-name: catalogue-card" class="mt-12 w-48 rounded deck-accent-block p-6">Une idée</div>
+Quel soir affiche la plus forte demande ?
 
-<p class="mt-8 opacity-70">La slide suivante réutilise le même nom pour relier les deux états.</p>
+<div class="mt-20 grid grid-cols-3 items-center text-center text-xl">
+  <div>Jeudi<div class="mt-4 text-4xl">42 places</div></div>
+  <div>Vendredi<div style="view-transition-name: catalogue-card" class="mx-auto mt-4 w-52 rounded-lg deck-accent-block p-4 text-4xl font-bold">96 places</div></div>
+  <div>Samedi<div class="mt-4 text-4xl">68 places</div></div>
+</div>
+
+<!--
+- Comparaison des réservations fictives → pic du vendredi
+- Slide suivante → garder le regard sur les 96 places
+-->
 
 ---
 layout: default
@@ -128,9 +175,19 @@ layout: default
 
 # View Transition · après
 
-<div style="view-transition-name: catalogue-card" class="mt-12 ml-80 w-80 rounded deck-accent-block p-6">Une idée devient un projet</div>
+Vendredi · 100 places en salle
 
-<p class="mt-8 opacity-70">Effet expérimental, selon le navigateur.</p>
+<div class="mt-16 flex items-center gap-12">
+  <div style="view-transition-name: catalogue-card" class="rounded-xl deck-accent-block px-8 py-12 text-5xl font-bold">96 places</div>
+  <div class="text-3xl leading-relaxed">Il reste <strong class="deck-accent-text">4 billets</strong><br>à vendre pour vendredi.</div>
+</div>
+
+<div class="mt-14 text-base">Les deux slides partagent le même <code>view-transition-name</code>. Effet expérimental selon le navigateur.</div>
+
+<!--
+- Même chiffre → changement de perspective
+- Capacité moins réservations → quatre billets disponibles
+-->
 
 ---
 layout: default
@@ -189,9 +246,16 @@ layout: default
 
 # Annotations automatiques
 
-<p class="mt-12 text-3xl">Une idée <span v-mark.underline.orange="1">importante</span> puis une <span v-mark.circle.blue="2">décision</span>.</p>
+<div class="mt-24 text-center text-3xl leading-loose">
+  Les réservations ferment <span v-mark.underline.orange="1">vendredi à 18 h</span>.<br>
+  Il reste <span v-mark.circle.blue="2">4 places</span> pour le concert.
+</div>
 
-<p class="mt-12 opacity-70">Avancez pour dessiner les marques au fil de l’explication.</p>
+<div class="mt-16 text-center text-base">Avancez pour souligner l’échéance puis entourer la quantité.</div>
+
+<!--
+- [click] Quand agir → [click] combien de places
+-->
 
 ---
 layout: default
@@ -209,18 +273,38 @@ Tester les outils de dessin en mode présentation et leur persistance, puis effa
 
 ---
 layout: default
+nodeStyles: |
+  .node rect { stroke: var(--deck-accent); }
+  .order rect { stroke-width: var(--order); }
+  .pay rect { stroke-width: var(--pay); }
+  .send rect { stroke-width: var(--send); }
 ---
 
 # Expliquer un diagramme progressivement
 
-```mermaid
+Que devient une commande de billet ?
+
+<div class="mt-14 flex justify-center" :style="{ '--order': $clicks === 1 ? '4px' : '1px', '--pay': $clicks === 2 ? '4px' : '1px', '--send': $clicks === 3 ? '4px' : '1px' }">
+
+```mermaid {scale: 1.3, themeCSS: $frontmatter.nodeStyles}
 flowchart LR
-  A[Demande] --> B[Analyse] --> C[Résultat]
+  A[Réservation]:::order --> B[Paiement]:::pay --> C[Envoi du billet]:::send
 ```
 
-<div v-click class="mt-6">1. Comprendre la demande.</div>
-<div v-click>2. Analyser les possibilités.</div>
-<div v-click>3. Présenter le résultat.</div>
+</div>
+
+<div class="mt-14 text-center text-2xl">
+  <v-switch>
+    <template #1>La billetterie bloque la place choisie.</template>
+    <template #2>La banque confirme le paiement.</template>
+    <template #3>Le spectateur reçoit son billet par courriel.</template>
+  </v-switch>
+</div>
+
+<!--
+- Vue complète → suivre une seule commande
+- [click] Place bloquée → [click] paiement validé → [click] billet envoyé
+-->
 
 ---
 layout: default
@@ -284,51 +368,99 @@ layout: default
 | Construire | 20 min | Expérimenter |
 | Relire | 5 min | Améliorer |
 
-Une formule KaTeX : $\text{total} = \sum_{i=1}^{n} x_i$
+<div class="mt-10 flex items-center justify-between gap-6">
+<div class="text-2xl">
+
+$T = \sum_{i=1}^{3} t_i = 10 + 20 + 5$
+
+</div>
+<div class="deck-tint rounded-lg px-8 py-4 text-xl">Durée totale <strong class="ml-4 deck-accent-text text-4xl">35 min</strong></div>
+</div>
+
+<!--
+- Trois étapes successives → somme des durées
+- Total hors pauses → 35 minutes
+-->
 
 ---
 layout: default
+class: deck-short-code
 ---
 
 # Lire du code progressivement
 
+Trois catégories de billets, une seule recette à calculer.
+
 ```ts {1|2-3|4}
-const prices = [12, 8, 5]
-const total = prices.reduce((sum, price) =>
-  sum + price, 0)
-console.log(total)
+const sales = [60, 36, 24]
+const revenue = sales.reduce((sum, amount) =>
+  sum + amount, 0)
+console.log(revenue)
 ```
 
-Les clics mettent en évidence les lignes utiles à chaque étape.
+<div v-click="2" class="mt-8 text-2xl">Recette totale <strong class="ml-4 deck-accent-text">120 €</strong></div>
+
+<!--
+- Montants par catégorie → euros
+- [click] Addition avec une valeur initiale de zéro
+- [click] Résultat → 120 €
+-->
 
 ---
 layout: default
+class: deck-short-code
 ---
 
 # Faire évoluer du code
 
+Même calcul, deux écritures. Suivez la transformation de la boucle.
+
 ````md magic-move
 ```js
-const total = prices => prices.length
+const sales = [60, 36, 24]
+let revenue = 0
+for (const amount of sales) {
+  revenue += amount
+}
+console.log(revenue)
 ```
 ```js
-const total = prices => prices.reduce((sum, price) => sum + price, 0)
+const sales = [60, 36, 24]
+const revenue = sales.reduce((sum, amount) => sum + amount, 0)
+console.log(revenue)
 ```
 ````
 
+<!--
+- Boucle → accumulation explicite
+- [click] reduce → même point de départ, même résultat
+-->
+
 ---
 layout: default
+class: deck-short-code
+editorOptions:
+  fontSize: 17
+  lineHeight: 26
 ---
 
 # Modifier et exécuter
 
-```ts {monaco-run} {autorun:false}
+Combien reste-t-il après la location de la salle ?
+
+```ts {monaco-run} {autorun: false, editorOptions: $frontmatter.editorOptions}
 const price = 12
-const quantity = 3
-console.log(price * quantity)
+const tickets = 15
+const rent = 180
+console.log(price * tickets - rent)
 ```
 
-Modifiez les valeurs puis lancez l’exécution avec le bouton de lecture.
+Lancez le calcul avec le bouton de lecture, puis passez de 15 à 16 billets et relancez-le.
+
+<!--
+- 15 billets → équilibre
+- Modifier tickets → 16 billets → 12 € de bénéfice
+-->
 
 ---
 layout: default
@@ -338,14 +470,16 @@ dragPos:
 
 # Manipuler un paramètre
 
-Le composant est dans un conteneur déplaçable : essayez le curseur, puis le double-clic.
+Faites varier les ventes et observez le solde de part et d’autre du seuil de rentabilité.
 
 <v-drag pos="interactive">
   <CounterDemo />
 </v-drag>
 
 <!--
-Le composant Vue est un exemple de démonstration interactive. Adapter ou retirer selon le sujet.
+- Prix fixe · 12 € par billet → location à 180 €
+- Curseur → comparer 14, 15 et 16 ventes
+- Jauge et solde → même seuil, deux lectures
 -->
 
 ---

@@ -28,6 +28,8 @@ Applique les [conventions d’intégration des icônes](../../../README.md#icôn
 
 Conserve le bloc `fonts` du frontmatter quand tu remplaces les slides de démonstration. Les titres utilisent Barlow via la feuille de style du template. Le texte courant et les chiffres utilisent IBM Plex Sans via `fonts.sans`, sauf choix différent demandé par l’utilisateur. Lors du contrôle dans Playwright, vérifie que les polices prévues ont effectivement chargé.
 
+Pour les [démonstrations](../../../README.md#guider-une-démonstration), agrandis les extraits courts avec `deck-short-code` ou les options propres à Monaco. Vérifie que les lignes restent entières en projection. Contrôle les étapes du diagramme en avançant et en reculant. Dans une simulation, dérive les résultats du même état Vue et teste les bornes, les valeurs autour du seuil et les interactions à la souris et au clavier.
+
 ## Écrire les notes d’oral
 
 Ajoute les notes à la fin de chaque slide, dans un commentaire HTML avant le séparateur suivant. Écris des repères de prise de parole en fragments courts et reliés. Garde l’idée à transmettre, les chiffres utiles, les nuances et le lien avec la suite. Chaque ligne doit permettre à l’orateur de reformuler naturellement. Évite les phrases prêtes à lire et les mots-clés isolés. Utilise des flèches ou des symboles pour rendre les liens explicites et place les repères de temps et de clic là où ils servent.

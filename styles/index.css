@@ -217,3 +217,15 @@ html .slidev-layout.cover.deck-cover,
   margin-top: 1rem;
   opacity: 0.85;
 }
+
+/* Keep introductory text readable without affecting click visibility. */
+.slidev-layout:not(.cover) h1 + p {
+  opacity: 0.8;
+}
+
+.slidev-layout.deck-short-code {
+  --slidev-code-font-size: 17px;
+  --slidev-code-line-height: 26px;
+  --slidev-code-padding: 1.25rem;
+  --slidev-code-margin: 2rem 0;
+}

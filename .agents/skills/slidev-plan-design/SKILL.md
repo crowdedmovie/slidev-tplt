@@ -31,6 +31,8 @@ Pour chaque slide, consigne les éléments suivants.
 - Ce qui est visible à l’arrivée. Pour une slide interactive, indique dans l’ordre l’action et le résultat de chaque clic, les effets qui se déclenchent ensemble et les éléments qui restent visibles ou disparaissent. Associe chaque effet à un moment de l’oral et nomme le mécanisme Slidev envisagé. Par exemple, le dernier élément d’une comparaison apparaît avec `v-click` et une annotation `v-mark` regroupe au même clic les éléments que le public vient de découvrir.
 - La règle de transition entre les slides et les exceptions utiles. Définis une transition par défaut si elle suffit à la plupart des enchaînements.
 
+Pour une [démonstration](../../../README.md#guider-une-démonstration), choisis une situation concrète. Fais suivre le même objet quand il se déplace ou change d’état. Dans un diagramme, associe chaque explication à l’étape visible. Pour une simulation, définis la question à tester, le paramètre, son domaine et les résultats liés. Si un seuil a un sens, prévois un libellé et un repère visuel pour le rendre perceptible.
+
 Dose les interactions selon le public, le temps disponible et le rôle de la slide. Une slide statique convient si le public doit lire des données à son rythme. Si un mode de diffusion repose sur un rendu statique, précise l’état qui doit y être lisible.
 
 ## 3. Livrer le plan

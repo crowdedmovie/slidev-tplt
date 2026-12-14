@@ -66,6 +66,14 @@ La compilation ne garantit pas les interactions ni le rendu visuel. Les View Tra
 
 Pour les autres possibilités et leurs restrictions, voir la [documentation Slidev](https://sli.dev/features/) ; [Monaco Runner](https://sli.dev/features/monaco-run) exécute JavaScript et TypeScript par défaut. Les View Transitions dépendent du navigateur. Le build peut être volumineux avec Monaco et Mermaid.
 
+## Guider une démonstration
+
+Les slides 3 à 5 illustrent une révélation, un remplacement et un déplacement avec une billetterie fictive. Les slides 7 et 8 conservent une même valeur pendant le changement de point de vue. La slide 14 utilise `$clicks` et les styles Mermaid du frontmatter pour faire avancer le contour actif avec l’explication.
+
+Pour les extraits courts, ajoute `class: deck-short-code` au frontmatter de la slide (17 px, interligne de 26 px). Les slides 18 et 19 montrent la surbrillance et Magic Move. Monaco utilise ses propres options. Reprends le bloc `editorOptions` et la référence `$frontmatter.editorOptions` de la slide 20.
+
+La slide 21 utilise [CounterDemo](components/CounterDemo.vue). Déplace le curseur ou utilise ses flèches pour comparer le solde, la jauge et le statut avant, au niveau et après le seuil de 15 billets. Le modèle suppose un tarif unique et une seule charge fixe.
+
 ## Choisir une composition
 
 Pars de ce que le public doit comprendre. Les exemples du [catalogue](catalogue.md) se combinent ou se simplifient selon le sujet.
