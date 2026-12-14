@@ -39,13 +39,28 @@ Pour changer de palette, règle `htmlAttrs.data-palette` dans le frontmatter ini
 | `rose-pine` | Dawn | Rosé Pine |
 | `solarized` | Solarized Light | Solarized Dark |
 
+### Rôles des couleurs
+
+Les six palettes proposent les mêmes classes en clair et en sombre. La slide [« Quel atelier dédoubler ? »](catalogue.md#quel-atelier-dédoubler-) montre comment passer d’un tableau à une valeur clé puis à une décision. Choisis les rôles utiles au message.
+
+| Classe | Usage |
+| --- | --- |
+| `deck-panel` | Fond neutre pour regrouper des éléments |
+| `deck-tint` | Fond légèrement teinté pour isoler une information |
+| `deck-accent-text`, `deck-secondary-text` | Valeur clé et repère secondaire |
+| `deck-accent-block` | Aplat de la couleur principale avec texte assorti |
+| `deck-contrast` | Fond opposé à la slide pour une conclusion ou une décision |
+| `deck-success`, `deck-warning`, `deck-critical` | Texte de statut accompagné d’un libellé explicite |
+
+Les couleurs de texte sont prévues pour le fond courant, neutre ou teinté. Sur les aplats d’accent et de contraste, garde la couleur de texte héritée. Pour un graphique personnalisé, utilise les variables CSS de [styles/index.css](styles/index.css), par exemple `var(--deck-accent)`. Certaines teintes ont été adaptées pour la lisibilité.
+
 ## Typographie
 
 Le template utilise [Barlow](https://tribby.com/fonts/barlow/) pour les titres et [IBM Plex Sans](https://www.ibm.com/design/language/typography/typeface/) pour le texte et les chiffres. Conserve le bloc `fonts` en tête de `slides.md` lorsque tu remplaces les slides de démonstration. `fonts.sans` définit la police du texte et `fonts.custom` charge Barlow, appliquée aux titres dans `styles/index.css`. Slidev charge ces polices depuis Google Fonts.
 
 ## Catalogue de départ
 
-Les 23 exemples restent disponibles dans [`catalogue.md`](catalogue.md) après le remplacement de `slides.md`. Lance `npm run dev -- catalogue.md` depuis la racine pour les consulter. Le sommaire et la vue d’ensemble donnent accès aux exemples de révélations, transitions, annotations, objets déplaçables, diagrammes, code et autres fonctionnalités. Le style sert de point de départ.
+Les 24 exemples restent disponibles dans [`catalogue.md`](catalogue.md) après le remplacement de `slides.md`. Lance `npm run dev -- catalogue.md` depuis la racine pour les consulter. Le sommaire et la vue d’ensemble donnent accès aux exemples de révélations, transitions, annotations, objets déplaçables, diagrammes, code et autres fonctionnalités. Le style sert de point de départ.
 
 La compilation ne garantit pas les interactions ni le rendu visuel. Les View Transitions sont expérimentales et dépendent du navigateur ; le Runner Monaco prend en charge JavaScript et TypeScript par défaut.
 

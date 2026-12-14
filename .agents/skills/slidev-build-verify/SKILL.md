@@ -18,6 +18,8 @@ Pour une [couverture contrastée](../../../README.md#ouvrir-la-présentation), u
 
 Ajuste les détails de réalisation pour la lisibilité et la fiabilité. Si une limite technique impose un écart sur un effet prévu ou sur le déroulé, explique l’impact et soumets une solution de remplacement si elle change sensiblement l’oral ou le rendu. Signale toute donnée manquante dont dépend la présentation.
 
+Utilise les [classes de couleur du template](../../../README.md#rôles-des-couleurs) comme dans « Quel atelier dédoubler ? ». Choisis selon le plan entre `deck-panel`, `deck-tint` et `deck-contrast`. Garde le texte hérité sur les fonds forts. Pour les valeurs et les états, préfère les rôles de la palette aux couleurs fixes. Vérifie dans les modes prévus que les accents se distinguent, que les libellés restent lisibles et que les états se comprennent sans couleur.
+
 Pour les cartes et encadrés, utilise un fond uni ou une bordure neutre régulière. N’ajoute ni liseré, ni bande, ni bordure d’accent décorative sur un seul côté, quelle que soit sa couleur ou sa technique de réalisation.
 
 Applique les [conventions d’intégration des icônes](../../../README.md#icônes) et reprends les exemples de la slide « Choisir une icône ». Privilégie Carbon si le plan ne précise pas la famille. Vérifie l’identifiant avant d’utiliser le composant `<collection-nom />`. Pour les icônes comparables sur une même slide, conserve la même famille et des tailles et couleurs cohérentes. Vérifie dans Playwright qu’elles apparaissent et restent lisibles dans les modes prévus.

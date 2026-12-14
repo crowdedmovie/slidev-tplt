@@ -71,7 +71,7 @@ layout: default
 
 </v-clicks>
 
-<div v-after class="mt-4 text-sky-600 deck-accent-text">Ce texte apparaît au même clic que la conclusion.</div>
+<div v-after class="mt-4 deck-accent-text">Ce texte apparaît au même clic que la conclusion.</div>
 
 ---
 layout: default
@@ -82,9 +82,9 @@ layout: default
 <p v-click="[1, 3]">Cette explication est visible aux clics 1 et 2, puis disparaît.</p>
 
 <v-switch>
-  <template #1><div class="rounded bg-sky-100 text-slate-900 deck-panel p-5">Étape 1 · Observer</div></template>
-  <template #2><div class="rounded bg-sky-100 text-slate-900 deck-panel p-5">Étape 2 · Comprendre</div></template>
-  <template #3><div class="rounded bg-sky-100 text-slate-900 deck-panel p-5">Étape 3 · Agir</div></template>
+  <template #1><div class="rounded deck-panel p-5">Étape 1 · Observer</div></template>
+  <template #2><div class="rounded deck-panel p-5">Étape 2 · Comprendre</div></template>
+  <template #3><div class="rounded deck-panel p-5">Étape 3 · Agir</div></template>
 </v-switch>
 
 ---
@@ -95,7 +95,7 @@ clicks: 2
 # Déplacer pour expliquer
 
 <div class="mt-16 flex items-center gap-14">
-  <div v-motion :initial="{ x: -50, opacity: 0 }" :enter="{ x: 0, opacity: 1 }" :click-1="{ x: 100 }" :click-2="{ x: 200 }" class="rounded bg-sky-600 deck-accent-block px-5 py-3 text-white">Une idée</div>
+  <div v-motion :initial="{ x: -50, opacity: 0 }" :enter="{ x: 0, opacity: 1 }" :click-1="{ x: 100 }" :click-2="{ x: 200 }" class="rounded deck-accent-block px-5 py-3">Une idée</div>
 </div>
 
 <p class="mt-28 opacity-70">Avancer dans la slide pour déplacer l’objet à chaque étape.</p>
@@ -118,7 +118,7 @@ transition: view-transition
 
 # View Transition · avant
 
-<div style="view-transition-name: catalogue-card" class="mt-12 w-48 rounded bg-sky-600 deck-accent-block p-6 text-white">Une idée</div>
+<div style="view-transition-name: catalogue-card" class="mt-12 w-48 rounded deck-accent-block p-6">Une idée</div>
 
 <p class="mt-8 opacity-70">La slide suivante réutilise le même nom pour relier les deux états.</p>
 
@@ -128,7 +128,7 @@ layout: default
 
 # View Transition · après
 
-<div style="view-transition-name: catalogue-card" class="mt-12 ml-80 w-80 rounded bg-sky-600 deck-accent-block p-6 text-white">Une idée devient un projet</div>
+<div style="view-transition-name: catalogue-card" class="mt-12 ml-80 w-80 rounded deck-accent-block p-6">Une idée devient un projet</div>
 
 <p class="mt-8 opacity-70">Effet expérimental, selon le navigateur.</p>
 
@@ -143,10 +143,10 @@ dragPos:
 
 Double-cliquez un objet pour le sélectionner, puis déplacez-le ou redimensionnez-le.
 
-<div v-drag="'badge'" class="rounded bg-amber-200 deck-panel p-4 text-slate-900">Directive v-drag</div>
+<div v-drag="'badge'" class="rounded deck-panel p-4">Directive v-drag</div>
 
 <v-drag pos="caption">
-  <div class="rounded-xl bg-sky-700 deck-accent-block text-white p-5 shadow-lg text-center">Conteneur déplaçable</div>
+  <div class="rounded-xl deck-accent-block p-5 shadow-lg text-center">Conteneur déplaçable</div>
 </v-drag>
 
 ---
@@ -266,7 +266,7 @@ dragPos:
 Double-cliquez la capture, puis déplacez ou redimensionnez le bloc.
 
 <v-drag pos="screenshot">
-  <figure class="m-0 rounded bg-slate-100 deck-panel p-3 shadow text-slate-900">
+  <figure class="m-0 rounded deck-panel p-3 shadow">
     <img src="/images/exemple-capture.svg" alt="Capture fictive d’un tableau de bord" class="w-full" />
     <figcaption class="text-sm mt-2">Exemple local · remplacez le fichier par votre capture</figcaption>
   </figure>
@@ -363,6 +363,40 @@ Le layout `two-cols` garde le texte dans le flux normal.
 ::right::
 
 <div class="mt-24 rounded border p-6">Un visuel ou un exemple prend place dans la deuxième colonne.</div>
+
+---
+layout: default
+---
+
+# Quel atelier dédoubler ?
+
+<div class="deck-secondary-text font-medium">Inscriptions fictives · 30 places par atelier</div>
+
+<div class="mt-10 grid grid-cols-[2fr_1fr] items-stretch gap-10">
+<table class="tabular-nums">
+  <thead><tr class="deck-panel"><th>Atelier</th><th>Demandes</th><th>Capacité</th></tr></thead>
+  <tbody>
+    <tr><td>Gravure</td><td>21</td><td class="deck-success font-semibold">9 places libres</td></tr>
+    <tr><td>Photo</td><td>30</td><td class="deck-warning font-semibold">Complet</td></tr>
+    <tr><td>Céramique</td><td>48</td><td class="deck-critical font-semibold">Liste d’attente</td></tr>
+  </tbody>
+</table>
+<div class="deck-tint rounded-lg flex flex-col justify-center px-7">
+  <strong class="deck-accent-text text-7xl leading-none">18</strong>
+  <div class="mt-2 text-xl">personnes en attente<br>en céramique</div>
+</div>
+</div>
+
+<div class="deck-contrast mt-9 flex items-center gap-4 rounded-lg px-6 py-5 text-xl font-semibold">
+  <carbon-calendar class="text-2xl" aria-hidden="true" />
+  Ouvrir une deuxième session de céramique.
+</div>
+
+<!--
+- Même capacité → trois situations distinctes, lisibles aussi sans couleur
+- Céramique · 48 demandes − 30 places → 18 en attente
+- Une session supplémentaire → toute la demande couverte
+-->
 
 ---
 layout: default
