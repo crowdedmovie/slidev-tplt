@@ -1,14 +1,16 @@
 # Backlog
 
-## Travail prévu
+## Vérifications et maintenance
 
-- Compléter le catalogue technique Slidev : révélations et disparitions, Motion, transitions et View Transitions, annotations `v-mark` et manuelles, flèches, tableaux, images, code et surbrillance, Magic Move, Monaco, Mermaid, composants interactifs, navigation et notes. Illustrer les fonctionnalités de façon utile et documenter leurs limites.
-- Vérifier en navigateur les exemples, notamment déplacement, redimensionnement, sauvegarde de `dragPos` et interaction avec du contenu embarqué ; vérifier le mode présentateur et l’export PDF. Distinguer les tests automatisés des vérifications manuelles.
-- Examiner les vulnérabilités des dépendances de développement et les mises à jour compatibles.
-- Faire évoluer la documentation et les skills de création à partir des fonctionnalités réellement vérifiées.
+- **Positionnement manuel.** Sur une copie de travail, déplacer et redimensionner une carte, un diagramme et un composant interactif. Vérifier la réécriture de `dragPos`, la persistance après rechargement et le fonctionnement du curseur.
+- **Répétition en conditions réelles.** Vérifier les notes et les repères de clic en mode présentateur sur deux écrans. Contrôler la lisibilité en projection et les annotations en direct.
+- **Dépendances.** Examiner les résultats de `npm audit`, distinguer les risques selon l’usage et tester les mises à jour compatibles avant de les adopter.
 
-## À définir ultérieurement
+## Pistes à évaluer selon les retours
 
-- Explorer avec le mainteneur la direction visuelle : un ou plusieurs thèmes, couleurs, typographie, formes, composants et mécanisme de sélection. Aucune solution graphique définitive n’est choisie.
-- Déterminer si une carte de fonctionnalités séparée devient utile quand le catalogue grandit.
-- Réévaluer les besoins de CI, de publication et de versions lorsque l’usage du dépôt le justifie.
+Ces pistes restent ouvertes. Les retenir lorsqu’une présentation réelle met en évidence un besoin.
+
+- **Composants Vue.** Explorer une comparaison de scénarios ou un graphique filtrable. Prévoir un état initial compréhensible en PDF.
+- **Animations.** Tester une transition qui conserve les repères entre une vue globale et un détail. Vérifier que le raisonnement reste lisible par étapes fixes.
+- **Layouts.** Si une même composition revient souvent, évaluer un layout réutilisable, par exemple pour une image commentée ou une citation sourcée.
+- **Organisation.** Réévaluer l’intérêt d’un index du catalogue, d’une CI ou d’un processus de publication si le volume ou la diffusion du projet évoluent.

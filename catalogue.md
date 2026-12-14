@@ -9,27 +9,53 @@ htmlAttrs:
 title: Catalogue Slidev
 info: Exemples réutilisables pour créer une présentation.
 transition: fade
+layout: cover
+class: deck-cover
+hideInToc: true
 drawings:
   persist: true
 ---
 
+<div class="flex items-center justify-between gap-10">
+<div>
+
 # Catalogue Slidev
 
-Des exemples à essayer, adapter et combiner selon le sujet.
+Animations, diagrammes et code interactif
 
-Flèches du clavier : clic suivant / précédent · O : vue d’ensemble
+</div>
+<svg aria-hidden="true" viewBox="0 0 300 260" class="w-80 shrink-0" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round">
+  <g transform="rotate(-12 150 130)">
+    <path d="M22 84v117q0 10 10 10h206" opacity=".3" />
+    <path d="M40 65v117q0 10 10 10h206" opacity=".6" />
+    <rect x="58" y="46" width="216" height="127" rx="10" />
+    <path d="M148 86l43 24-43 24z" fill="currentColor" />
+  </g>
+</svg>
+</div>
 
 <!--
-Ce catalogue est une boîte à outils. Une présentation finale n'a pas besoin d'utiliser toutes ces fonctionnalités.
+- Un besoin de présentation → un exemple à adapter
+- Passage au sommaire → choisir une démonstration
 -->
 
 ---
 layout: default
+hideInToc: true
 ---
 
-# Sommaire
+# Explorer le catalogue
 
-<Toc columns="3" class="text-sm" />
+<div class="mb-6">Explorez les exemples de mise en page, d’animation et de code. Les sources sont dans <code>catalogue.md</code>.</div>
+
+<Toc columns="3" start="3" class="text-sm" />
+
+<div class="mt-6 text-sm opacity-80">← → Étape précédente ou suivante · O Vue d’ensemble · D Mode clair ou sombre</div>
+
+<!--
+- Parcours libre → liens directs vers les exemples
+- Démonstration pas à pas → flèches du clavier
+-->
 
 ---
 layout: default
@@ -37,15 +63,25 @@ layout: default
 
 # Révéler progressivement
 
+Combien de billets faut-il vendre pour couvrir les frais du concert ?
+
+<div class="mt-10 text-2xl leading-loose">
 <v-clicks>
 
-- Poser le contexte.
-- Montrer les éléments un par un.
-- Faire apparaître la conclusion.
+- Location de la salle · **180 €**
+- Prix du billet · **12 €**
+- Seuil de rentabilité · 180 ÷ 12 = **15 billets**
 
 </v-clicks>
+</div>
 
-<div v-after class="mt-4 text-sky-600 deck-accent-text">Ce texte apparaît au même clic que la conclusion.</div>
+<div v-after class="mt-8 deck-accent-text text-2xl font-semibold">Dès le 16ᵉ billet, la soirée dégage un bénéfice.</div>
+
+<!--
+- Hypothèse → location comme seul coût
+- [click] Frais fixes → [click] recette par billet
+- [click] Équilibre à 15 → premier bénéfice à 16
+-->
 
 ---
 layout: default
@@ -53,13 +89,26 @@ layout: default
 
 # Faire apparaître et remplacer
 
-<p v-click="[1, 3]">Cette explication est visible aux clics 1 et 2, puis disparaît.</p>
+Comment évolue la disponibilité de la dernière place ?
 
-<v-switch>
-  <template #1><div class="rounded bg-sky-100 text-slate-900 deck-panel p-5">Étape 1 · Observer</div></template>
-  <template #2><div class="rounded bg-sky-100 text-slate-900 deck-panel p-5">Étape 2 · Comprendre</div></template>
-  <template #3><div class="rounded bg-sky-100 text-slate-900 deck-panel p-5">Étape 3 · Agir</div></template>
-</v-switch>
+<div class="mt-14 text-center">
+  <div class="text-xl">Concert du vendredi · 20 h</div>
+  <div class="my-6 text-5xl font-bold">
+    <v-switch>
+      <template #0>1 place disponible</template>
+      <template #1><span class="deck-warning">Place réservée</span></template>
+      <template #2><span class="deck-warning">Paiement en cours</span></template>
+      <template #3><span class="deck-accent-text">Concert complet</span></template>
+    </v-switch>
+  </div>
+  <div v-click="[1, 3]" class="text-xl">Vente suspendue le temps de valider la commande.</div>
+</div>
+
+<!--
+- Dernière place → un seul acheteur à la fois
+- [click] Réservation temporaire → [click] paiement
+- [click] Achat confirmé → disparition du message d’attente
+-->
 
 ---
 layout: default
@@ -68,11 +117,26 @@ clicks: 2
 
 # Déplacer pour expliquer
 
-<div class="mt-16 flex items-center gap-14">
-  <div v-motion :initial="{ x: -50, opacity: 0 }" :enter="{ x: 0, opacity: 1 }" :click-1="{ x: 100 }" :click-2="{ x: 200 }" class="rounded bg-sky-600 deck-accent-block px-5 py-3 text-white">Une idée</div>
+Suivez le billet depuis la commande jusqu’à l’entrée en salle.
+
+<div class="mx-auto mt-24 w-[810px]">
+  <div class="grid grid-cols-3 text-center text-xl font-semibold">
+    <span>Billetterie</span><span>Boîte de réception</span><span>Contrôle à l’entrée</span>
+  </div>
+  <div class="mx-auto my-6 flex w-[540px] items-center justify-between deck-accent-text">
+    <span class="h-3 w-3 rounded-full bg-current" /><span class="h-0.5 flex-1 bg-current" />
+    <span class="h-3 w-3 rounded-full bg-current" /><span class="h-0.5 flex-1 bg-current" />
+    <span class="h-3 w-3 rounded-full bg-current" />
+  </div>
+  <div v-motion :initial="{ x: 0 }" :click-1="{ x: 270 }" :click-2="{ x: 540 }" class="ml-[55px] w-[160px] flex items-center justify-center gap-3 rounded deck-accent-block py-4 font-semibold">
+    <carbon-ticket class="text-2xl" aria-hidden="true" /> Billet A12
+  </div>
 </div>
 
-<p class="mt-28 opacity-70">Avancer dans la slide pour déplacer l’objet à chaque étape.</p>
+<!--
+- Billet unique → suivre son identifiant
+- [click] Envoi par courriel → [click] scan à l’entrée
+-->
 
 ---
 layout: default
@@ -92,9 +156,18 @@ transition: view-transition
 
 # View Transition · avant
 
-<div style="view-transition-name: catalogue-card" class="mt-12 w-48 rounded bg-sky-600 deck-accent-block p-6 text-white">Une idée</div>
+Quel soir affiche la plus forte demande ?
 
-<p class="mt-8 opacity-70">La slide suivante réutilise le même nom pour relier les deux états.</p>
+<div class="mt-20 grid grid-cols-3 items-center text-center text-xl">
+  <div>Jeudi<div class="mt-4 text-4xl">42 places</div></div>
+  <div>Vendredi<div style="view-transition-name: catalogue-card" class="mx-auto mt-4 w-52 rounded-lg deck-accent-block p-4 text-4xl font-bold">96 places</div></div>
+  <div>Samedi<div class="mt-4 text-4xl">68 places</div></div>
+</div>
+
+<!--
+- Comparaison des réservations fictives → pic du vendredi
+- Slide suivante → garder le regard sur les 96 places
+-->
 
 ---
 layout: default
@@ -102,9 +175,19 @@ layout: default
 
 # View Transition · après
 
-<div style="view-transition-name: catalogue-card" class="mt-12 ml-80 w-80 rounded bg-sky-600 deck-accent-block p-6 text-white">Une idée devient un projet</div>
+Vendredi · 100 places en salle
 
-<p class="mt-8 opacity-70">Effet expérimental, selon le navigateur.</p>
+<div class="mt-16 flex items-center gap-12">
+  <div style="view-transition-name: catalogue-card" class="rounded-xl deck-accent-block px-8 py-12 text-5xl font-bold">96 places</div>
+  <div class="text-3xl leading-relaxed">Il reste <strong class="deck-accent-text">4 billets</strong><br>à vendre pour vendredi.</div>
+</div>
+
+<div class="mt-14 text-base">Les deux slides partagent le même <code>view-transition-name</code>. Effet expérimental selon le navigateur.</div>
+
+<!--
+- Même chiffre → changement de perspective
+- Capacité moins réservations → quatre billets disponibles
+-->
 
 ---
 layout: default
@@ -117,10 +200,10 @@ dragPos:
 
 Double-cliquez un objet pour le sélectionner, puis déplacez-le ou redimensionnez-le.
 
-<div v-drag="'badge'" class="rounded bg-amber-200 deck-panel p-4 text-slate-900">Directive v-drag</div>
+<div v-drag="'badge'" class="rounded deck-panel p-4">Directive v-drag</div>
 
 <v-drag pos="caption">
-  <div class="rounded-xl bg-sky-700 deck-accent-block text-white p-5 shadow-lg text-center">Conteneur déplaçable</div>
+  <div class="rounded-xl deck-accent-block p-5 shadow-lg text-center">Conteneur déplaçable</div>
 </v-drag>
 
 ---
@@ -163,9 +246,16 @@ layout: default
 
 # Annotations automatiques
 
-<p class="mt-12 text-3xl">Une idée <span v-mark.underline.orange="1">importante</span> puis une <span v-mark.circle.blue="2">décision</span>.</p>
+<div class="mt-24 text-center text-3xl leading-loose">
+  Les réservations ferment <span v-mark.underline.orange="1">vendredi à 18 h</span>.<br>
+  Il reste <span v-mark.circle.blue="2">4 places</span> pour le concert.
+</div>
 
-<p class="mt-12 opacity-70">Avancez pour dessiner les marques au fil de l’explication.</p>
+<div class="mt-16 text-center text-base">Avancez pour souligner l’échéance puis entourer la quantité.</div>
+
+<!--
+- [click] Quand agir → [click] combien de places
+-->
 
 ---
 layout: default
@@ -187,14 +277,37 @@ layout: default
 
 # Expliquer un diagramme progressivement
 
-```mermaid
+Que devient une commande de billet ?
+
+<div class="mt-14 flex justify-center" :style="{ '--order': $clicks === 1 ? '4px' : '1px', '--pay': $clicks === 2 ? '4px' : '1px', '--send': $clicks >= 3 ? '4px' : '1px' }">
+
+```mermaid {scale: 1.3}
+---
+config:
+  themeCSS: |
+    .node rect { stroke: var(--deck-accent); }
+    .order rect { stroke-width: var(--order); }
+    .pay rect { stroke-width: var(--pay); }
+    .send rect { stroke-width: var(--send); }
+---
 flowchart LR
-  A[Demande] --> B[Analyse] --> C[Résultat]
+  A[Réservation]:::order --> B[Paiement]:::pay --> C[Envoi du billet]:::send
 ```
 
-<div v-click class="mt-6">1. Comprendre la demande.</div>
-<div v-click>2. Analyser les possibilités.</div>
-<div v-click>3. Présenter le résultat.</div>
+</div>
+
+<div class="mt-14 text-center text-2xl">
+  <v-switch>
+    <template #1>La billetterie bloque la place choisie.</template>
+    <template #2>La banque confirme le paiement.</template>
+    <template #3>Le spectateur reçoit son billet par courriel.</template>
+  </v-switch>
+</div>
+
+<!--
+- Vue complète → suivre une seule commande
+- [click] Place bloquée → [click] paiement validé → [click] billet envoyé
+-->
 
 ---
 layout: default
@@ -240,7 +353,7 @@ dragPos:
 Double-cliquez la capture, puis déplacez ou redimensionnez le bloc.
 
 <v-drag pos="screenshot">
-  <figure class="m-0 rounded bg-slate-100 deck-panel p-3 shadow text-slate-900">
+  <figure class="m-0 rounded deck-panel p-3 shadow">
     <img src="/images/exemple-capture.svg" alt="Capture fictive d’un tableau de bord" class="w-full" />
     <figcaption class="text-sm mt-2">Exemple local · remplacez le fichier par votre capture</figcaption>
   </figure>
@@ -258,51 +371,99 @@ layout: default
 | Construire | 20 min | Expérimenter |
 | Relire | 5 min | Améliorer |
 
-Une formule KaTeX : $\text{total} = \sum_{i=1}^{n} x_i$
+<div class="mt-10 flex items-center justify-between gap-6">
+<div class="text-2xl">
+
+$T = \sum_{i=1}^{3} t_i = 10 + 20 + 5$
+
+</div>
+<div class="deck-tint rounded-lg px-8 py-4 text-xl">Durée totale <strong class="ml-4 deck-accent-text text-4xl">35 min</strong></div>
+</div>
+
+<!--
+- Trois étapes successives → somme des durées
+- Total hors pauses → 35 minutes
+-->
 
 ---
 layout: default
+class: deck-short-code
 ---
 
 # Lire du code progressivement
 
+Trois catégories de billets, une seule recette à calculer.
+
 ```ts {1|2-3|4}
-const prices = [12, 8, 5]
-const total = prices.reduce((sum, price) =>
-  sum + price, 0)
-console.log(total)
+const sales = [60, 36, 24]
+const revenue = sales.reduce((sum, amount) =>
+  sum + amount, 0)
+console.log(revenue)
 ```
 
-Les clics mettent en évidence les lignes utiles à chaque étape.
+<div v-click="2" class="mt-8 text-2xl">Recette totale <strong class="ml-4 deck-accent-text">120 €</strong></div>
+
+<!--
+- Montants par catégorie → euros
+- [click] Addition avec une valeur initiale de zéro
+- [click] Résultat → 120 €
+-->
 
 ---
 layout: default
+class: deck-short-code
 ---
 
 # Faire évoluer du code
 
+Même calcul, deux écritures. Suivez la transformation de la boucle.
+
 ````md magic-move
 ```js
-const total = prices => prices.length
+const sales = [60, 36, 24]
+let revenue = 0
+for (const amount of sales) {
+  revenue += amount
+}
+console.log(revenue)
 ```
 ```js
-const total = prices => prices.reduce((sum, price) => sum + price, 0)
+const sales = [60, 36, 24]
+const revenue = sales.reduce((sum, amount) => sum + amount, 0)
+console.log(revenue)
 ```
 ````
 
+<!--
+- Boucle → accumulation explicite
+- [click] reduce → même point de départ, même résultat
+-->
+
 ---
 layout: default
+class: deck-short-code
+editorOptions:
+  fontSize: 17
+  lineHeight: 26
 ---
 
 # Modifier et exécuter
 
-```ts {monaco-run} {autorun:false}
+Combien reste-t-il après la location de la salle ?
+
+```ts {monaco-run} {autorun: false, editorOptions: $frontmatter.editorOptions}
 const price = 12
-const quantity = 3
-console.log(price * quantity)
+const tickets = 15
+const rent = 180
+console.log(price * tickets - rent)
 ```
 
-Modifiez les valeurs puis lancez l’exécution avec le bouton de lecture.
+Lancez le calcul avec le bouton de lecture, puis passez de 15 à 16 billets et relancez-le.
+
+<!--
+- 15 billets → équilibre
+- Modifier tickets → 16 billets → 12 € de bénéfice
+-->
 
 ---
 layout: default
@@ -312,31 +473,196 @@ dragPos:
 
 # Manipuler un paramètre
 
-Le composant est dans un conteneur déplaçable : essayez le curseur, puis le double-clic.
+Faites varier les ventes et observez le solde de part et d’autre du seuil de rentabilité.
 
 <v-drag pos="interactive">
   <CounterDemo />
 </v-drag>
 
 <!--
-Le composant Vue est un exemple de démonstration interactive. Adapter ou retirer selon le sujet.
+- Prix fixe · 12 € par billet → location à 180 €
+- Curseur → comparer 14, 15 et 16 ventes
+- Jauge et solde → même seuil, deux lectures
 -->
 
 ---
 layout: two-cols
+layoutClass: items-center gap-10
 ---
 
-# Composer une slide
+# Lire le relief
 
-Le layout `two-cols` garde le texte dans le flux normal.
+<div class="mt-8 text-2xl leading-relaxed">
+Une courbe de niveau relie les points de même altitude.
+</div>
 
-- Une idée principale
-- Un exemple associé
-- Une mise en page simple
+<div class="mt-6 text-xl leading-relaxed">
+À gauche du sommet, les courbes se resserrent. On monte de 100 mètres sur une distance plus courte.
+</div>
+
+<div class="deck-accent-text mt-6 text-xl font-semibold">La pente y est plus forte.</div>
 
 ::right::
 
-<div class="mt-24 rounded border p-6">Un visuel ou un exemple prend place dans la deuxième colonne.</div>
+<svg viewBox="0 0 420 340" role="img" aria-label="Colline vue du dessus. Les courbes de 100, 200 et 300 mètres sont plus rapprochées à gauche." class="w-full">
+  <g stroke="var(--deck-accent)" stroke-width="2" fill="var(--deck-accent)" fill-opacity=".09">
+    <path d="M22 170C22 67 92 16 172 32S264 92 340 103S422 258 319 289S199 274 113 296S22 227 22 170Z" />
+    <path d="M44 170C44 93 98 52 162 65S228 115 289 128S341 237 273 252S199 234 125 259S44 208 44 170Z" />
+    <path d="M66 170C66 118 103 89 148 101S185 134 222 153S246 222 195 213S155 220 119 224S66 202 66 170Z" />
+  </g>
+  <path d="M113 172l10-17 10 17Z" fill="currentColor" />
+  <g fill="currentColor" font-weight="600">
+    <text style="font-size: 16px" x="146" y="179">300 m</text>
+    <text style="font-size: 16px" x="250" y="187">200 m</text>
+    <text style="font-size: 16px" x="336" y="195">100 m</text>
+  </g>
+</svg>
+
+<!--
+- Même dénivelé entre deux courbes → comparer les espacements
+- Sommet → côté gauche plus raide, côté droit plus doux
+-->
+
+---
+layout: default
+---
+
+# Quel atelier dédoubler ?
+
+<div class="deck-secondary-text font-medium">Inscriptions fictives · 30 places par atelier</div>
+
+<div class="mt-10 grid grid-cols-[2fr_1fr] items-stretch gap-10">
+<table class="tabular-nums">
+  <thead><tr class="deck-panel"><th>Atelier</th><th>Demandes</th><th>Capacité</th></tr></thead>
+  <tbody>
+    <tr><td>Gravure</td><td>21</td><td class="deck-success font-semibold">9 places libres</td></tr>
+    <tr><td>Photo</td><td>30</td><td class="deck-warning font-semibold">Complet</td></tr>
+    <tr><td>Céramique</td><td>48</td><td class="deck-critical font-semibold">Liste d’attente</td></tr>
+  </tbody>
+</table>
+<div class="deck-tint rounded-lg flex flex-col justify-center px-7">
+  <strong class="deck-accent-text text-7xl leading-none">18</strong>
+  <div class="mt-2 text-xl">personnes en attente<br>en céramique</div>
+</div>
+</div>
+
+<div class="deck-contrast mt-9 flex items-center gap-4 rounded-lg px-6 py-5 text-xl font-semibold">
+  <carbon-calendar class="text-2xl" aria-hidden="true" />
+  Ouvrir une deuxième session de céramique.
+</div>
+
+<!--
+- Même capacité → trois situations distinctes, lisibles aussi sans couleur
+- Céramique · 48 demandes − 30 places → 18 en attente
+- Une session supplémentaire → toute la demande couverte
+-->
+
+---
+layout: default
+---
+
+# Le retour des lecteurs
+
+<div class="mt-12 grid grid-cols-2 items-center gap-12">
+  <div>
+    <strong class="deck-accent-text text-[7rem] leading-none tracking-tight">75 %</strong>
+    <div class="mt-5 text-3xl leading-tight">des lecteurs sont revenus dans le mois.</div>
+  </div>
+  <figure class="m-0">
+    <div class="grid grid-cols-8 gap-3" aria-hidden="true">
+      <span v-for="i in 40" :key="i" class="aspect-square rounded-full border-2 border-current deck-accent-text" :class="{ 'bg-current': i <= 30 }" />
+    </div>
+    <figcaption class="mt-4 text-base">30 retours sur 40 premières visites</figcaption>
+  </figure>
+</div>
+
+<div class="mt-10 text-sm">Bibliothèque de quartier · Cohorte fictive de mars</div>
+
+<!--
+- Trois lecteurs sur quatre → retour dans les 30 jours
+- Un cercle par personne → dix sans nouvelle visite sur la période
+-->
+
+---
+layout: default
+---
+
+# Du manuscrit à la librairie
+
+<div class="deck-secondary-text font-medium">Calendrier éditorial · Exemple sur quatre mois</div>
+
+<ol class="mt-20 grid grid-cols-4 !list-none p-0">
+  <li v-for="step in [
+    ['Mars', 'Sélection', 'Retenir le manuscrit et signer le contrat.'],
+    ['Avril', 'Révision', 'Valider les corrections avec l’auteur.'],
+    ['Mai', 'Impression', 'Approuver les épreuves avant le tirage.'],
+    ['Juin', 'Parution', 'Livrer les ouvrages aux libraires.']
+  ]" :key="step[0]" class="!m-0 !p-0 !list-none [&:last-child_.connector]:hidden">
+    <div class="deck-accent-text text-xl font-semibold">{{ step[0] }}</div>
+    <div class="my-5 flex items-center deck-accent-text" aria-hidden="true">
+      <span class="h-4 w-4 rounded-full bg-current" />
+      <span class="connector h-0.5 flex-1 bg-current" />
+    </div>
+    <div class="text-2xl font-bold">{{ step[1] }}</div>
+    <div class="mt-3 pr-6 text-lg leading-snug">{{ step[2] }}</div>
+  </li>
+</ol>
+
+<!--
+- Un jalon par mois → ordre des validations
+- Mai → dernier contrôle avant impression
+- Juin → mise en vente
+-->
+
+---
+layout: default
+---
+
+# Quel trajet gagne le plus de temps ?
+
+<div class="deck-secondary-text font-medium">Temps de parcours avant et après le réaménagement · Données fictives</div>
+
+<ComparisonBars
+  class="mt-10"
+  :rows="[
+    { label: 'Gare', before: 30, after: 18 },
+    { label: 'Campus', before: 24, after: 20 },
+    { label: 'Marché', before: 15, after: 13 },
+  ]"
+  unit="min"
+/>
+
+<div class="mt-8 text-2xl">Vers la gare, le trajet raccourcit de <strong class="deck-accent-text">12 minutes</strong>.</div>
+
+<!--
+- Même point de départ → trois destinations
+- Gare · 30 → 18 min, gain maximal
+- Campus et marché → gains plus modestes
+-->
+
+---
+layout: default
+---
+
+# Simplifier une consigne
+
+<div class="mt-10 text-xl">« Il est demandé aux participants de bien vouloir procéder à la transmission de leur dossier avant le vendredi 12 juin. »</div>
+
+<div v-click class="my-9 flex items-center gap-4 deck-secondary-text font-medium">
+  <carbon-arrow-down class="text-3xl" aria-hidden="true" />
+  Commencer par le geste attendu, puis préciser l’échéance.
+</div>
+
+<div v-click class="text-4xl leading-tight font-semibold">
+  Envoyez votre dossier<br>
+  <span class="deck-accent-text">avant le vendredi 12 juin.</span>
+</div>
+
+<!--
+- Première lecture → chercher l’action
+- [click] Verbe direct → conserver l’échéance
+- [click] Nouvelle version → même information, lecture plus rapide
+-->
 
 ---
 layout: default
@@ -347,8 +673,9 @@ layout: default
 - Mode présentateur : `/presenter/` et notes associées aux slides.
 - Vue d’ensemble : touche **O**.
 - Site statique : `npm run build`.
-- PDF : `npm run export` après installation du navigateur nécessaire.
+- PDF par étapes : `npm run export -- --with-clicks`.
 
 <!--
-Les notes sont visibles dans le mode présentateur, pas dans le contenu principal de la slide.
+- Notes → écran du présentateur
+- PDF compact → retirer --with-clicks
 -->

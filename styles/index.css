@@ -7,134 +7,277 @@
   list-style-type: disc;
 }
 
+/* Text accents are adapted for projection on plain, neutral and tinted surfaces. */
+html {
+  --deck-light: #fff;
+  --deck-dark: #121212;
+  --deck-text: #242424;
+  --deck-panel: #f1f5f9;
+  --deck-border: #cbd5e1;
+  --deck-accent: #075985;
+  --deck-secondary: #6441a5;
+  --deck-success: #166534;
+  --deck-warning: #92400e;
+  --deck-critical: #b91c1c;
+}
+
+html.dark {
+  --deck-text: #f5f5f5;
+  --deck-panel: #262626;
+  --deck-border: #525252;
+  --deck-accent: #7dd3fc;
+  --deck-secondary: #c4b5fd;
+  --deck-success: #86efac;
+  --deck-warning: #fcd34d;
+  --deck-critical: #fca5a5;
+}
+
 /* Catppuccin Latte and Mocha: https://catppuccin.com/palette/ */
 html[data-palette='catppuccin'] {
-  --deck-background: #eff1f5;
+  --deck-light: #eff1f5;
+  --deck-dark: #1e1e2e;
   --deck-text: #4c4f69;
   --deck-panel: #e6e9ef;
   --deck-border: #acb0be;
-  --deck-accent: #8839ef;
-  --deck-on-accent: #eff1f5;
-  --deck-secondary: #9c4f15;
+  --deck-accent: #7130c8;
+  --deck-secondary: #924510;
+  --deck-success: #226431;
+  --deck-warning: #895000;
+  --deck-critical: #b11e46;
 }
 
 html.dark[data-palette='catppuccin'] {
-  --deck-background: #1e1e2e;
   --deck-text: #cdd6f4;
   --deck-panel: #313244;
   --deck-border: #585b70;
   --deck-accent: #cba6f7;
-  --deck-on-accent: #1e1e2e;
   --deck-secondary: #fab387;
+  --deck-success: #a6e3a1;
+  --deck-warning: #f9e2af;
+  --deck-critical: #f38ba8;
 }
 
-/* Nord Snow Storm and Polar Night: https://www.nordtheme.com/docs/colors-and-palettes/ */
-html[data-palette='nord'] {
-  --deck-background: #eceff4;
-  --deck-text: #2e3440;
-  --deck-panel: #e5e9f0;
-  --deck-border: #d8dee9;
-  --deck-accent: #2e3440;
-  --deck-on-accent: #eceff4;
-  --deck-secondary: #5e81ac;
+/* Custom palettes adapted from the maintainer's color references.
+   Emerald is an original alternative to Moss Light. */
+/* Snow Country */
+html[data-palette='snow-country'] {
+  --deck-light: #d6dadf;
+  --deck-dark: #252a32;
+  --deck-text: #252a32;
+  --deck-panel: #cdd1d7;
+  --deck-border: #adb2b7;
+  --deck-accent: #4d535d;
+  --deck-secondary: #252a32;
+  --deck-success: #2c5c3e;
+  --deck-warning: #754910;
+  --deck-critical: #962c39;
 }
 
-html.dark[data-palette='nord'] {
-  --deck-background: #2e3440;
-  --deck-text: #eceff4;
-  --deck-panel: #3b4252;
-  --deck-border: #4c566a;
-  --deck-accent: #88c0d0;
-  --deck-on-accent: #2e3440;
-  --deck-secondary: #ebcb8b;
+html.dark[data-palette='snow-country'] {
+  --deck-text: #d6dadf;
+  --deck-panel: #30353d;
+  --deck-border: #4e525a;
+  --deck-accent: #c7cdd4;
+  --deck-secondary: #a5abb4;
+  --deck-success: #9cd7aa;
+  --deck-warning: #f3c878;
+  --deck-critical: #ff9e9a;
 }
 
-/* Gruvbox Light and Dark: https://github.com/morhetz/gruvbox */
-html[data-palette='gruvbox'] {
-  --deck-background: #fbf1c7;
-  --deck-text: #3c3836;
-  --deck-panel: #ebdbb2;
-  --deck-border: #bdae93;
-  --deck-accent: #af3a03;
-  --deck-on-accent: #fbf1c7;
-  --deck-secondary: #79740e;
+/* Tottori Dunes */
+html[data-palette='tottori-dunes'] {
+  --deck-light: #f2ede4;
+  --deck-dark: #1a2b4a;
+  --deck-text: #1a2b4a;
+  --deck-panel: #ede4d8;
+  --deck-border: #c0c0c1;
+  --deck-accent: #7f5630;
+  --deck-secondary: #466082;
+  --deck-success: #306443;
+  --deck-warning: #845212;
+  --deck-critical: #a02f3d;
 }
 
-html.dark[data-palette='gruvbox'] {
-  --deck-background: #282828;
-  --deck-text: #ebdbb2;
-  --deck-panel: #3c3836;
-  --deck-border: #665c54;
-  --deck-accent: #fe8019;
-  --deck-on-accent: #282828;
-  --deck-secondary: #b8bb26;
+html.dark[data-palette='tottori-dunes'] {
+  --deck-text: #f2ede4;
+  --deck-panel: #26334d;
+  --deck-border: #4c586d;
+  --deck-accent: #cca371;
+  --deck-secondary: #b2b4af;
+  --deck-success: #9cd7aa;
+  --deck-warning: #f3c878;
+  --deck-critical: #ff9e9a;
 }
 
-/* Rose Pine Dawn and main: https://rosepinetheme.com/palette/ */
-html[data-palette='rose-pine'] {
-  --deck-background: #faf4ed;
-  --deck-text: #575279;
-  --deck-panel: #fffaf3;
-  --deck-border: #dfdad9;
-  --deck-accent: #286983;
-  --deck-on-accent: #faf4ed;
-  --deck-secondary: #b4637a;
+/* Low Tide */
+html[data-palette='low-tide'] {
+  --deck-light: #c8d5c7;
+  --deck-dark: #0a1a24;
+  --deck-text: #173c4a;
+  --deck-panel: #becec2;
+  --deck-border: #9fb2aa;
+  --deck-accent: #2c545a;
+  --deck-secondary: #173c4a;
+  --deck-success: #2a573a;
+  --deck-warning: #6e440f;
+  --deck-critical: #8d2936;
 }
 
-html.dark[data-palette='rose-pine'] {
-  --deck-background: #191724;
-  --deck-text: #e0def4;
-  --deck-panel: #1f1d2e;
-  --deck-border: #403d52;
-  --deck-accent: #9ccfd8;
-  --deck-on-accent: #191724;
-  --deck-secondary: #ebbcba;
+html.dark[data-palette='low-tide'] {
+  --deck-text: #c8d5c7;
+  --deck-panel: #13252e;
+  --deck-border: #364549;
+  --deck-accent: #86b1ac;
+  --deck-secondary: #c8d5c7;
+  --deck-success: #9cd7aa;
+  --deck-warning: #f3c878;
+  --deck-critical: #ff9e9a;
 }
 
-/* Solarized Light and Dark: https://ethanschoonover.com/solarized/ */
-html[data-palette='solarized'] {
-  --deck-background: #fdf6e3;
-  --deck-text: #586e75;
-  --deck-panel: #eee8d5;
-  --deck-border: #93a1a1;
-  --deck-accent: #073642;
-  --deck-on-accent: #fdf6e3;
-  --deck-secondary: #268bd2;
+/* Cedar Smoke */
+html[data-palette='cedar-smoke'] {
+  --deck-light: #cfc6ba;
+  --deck-dark: #1e1a17;
+  --deck-text: #1e1a17;
+  --deck-panel: #c8bfb3;
+  --deck-border: #a69e95;
+  --deck-accent: #4f463d;
+  --deck-secondary: #3a312a;
+  --deck-success: #264f35;
+  --deck-warning: #643e0e;
+  --deck-critical: #822631;
 }
 
-html.dark[data-palette='solarized'] {
-  --deck-background: #002b36;
-  --deck-text: #93a1a1;
-  --deck-panel: #073642;
-  --deck-border: #586e75;
-  --deck-accent: #2aa198;
-  --deck-on-accent: #002b36;
-  --deck-secondary: #b58900;
+html.dark[data-palette='cedar-smoke'] {
+  --deck-text: #cfc6ba;
+  --deck-panel: #2a2622;
+  --deck-border: #47423c;
+  --deck-accent: #cfc6ba;
+  --deck-secondary: #a4988c;
+  --deck-success: #9cd7aa;
+  --deck-warning: #f3c878;
+  --deck-critical: #ff9e9a;
 }
 
-:is([data-palette='catppuccin'], [data-palette='nord'], [data-palette='gruvbox'], [data-palette='rose-pine'], [data-palette='solarized']) .slidev-layout {
+/* Harbor Dawn */
+html[data-palette='harbor-dawn'] {
+  --deck-light: #f6ece9;
+  --deck-dark: #0f1a30;
+  --deck-text: #263953;
+  --deck-panel: #f1e5e2;
+  --deck-border: #c6c3c7;
+  --deck-accent: #745858;
+  --deck-secondary: #595f71;
+  --deck-success: #306443;
+  --deck-warning: #845212;
+  --deck-critical: #a02f3d;
+}
+
+html.dark[data-palette='harbor-dawn'] {
+  --deck-text: #f6ece9;
+  --deck-panel: #1d2438;
+  --deck-border: #444a5b;
+  --deck-accent: #d9ab9e;
+  --deck-secondary: #b48c8b;
+  --deck-success: #9cd7aa;
+  --deck-warning: #f3c878;
+  --deck-critical: #ff9e9a;
+}
+
+/* Emerald */
+html[data-palette='emerald'] {
+  --deck-light: #f0f6f4;
+  --deck-dark: #082821;
+  --deck-text: #153d34;
+  --deck-panel: #dfece8;
+  --deck-border: #becbc8;
+  --deck-accent: #00694e;
+  --deck-secondary: #375a68;
+  --deck-success: #2f6141;
+  --deck-warning: #7c4d11;
+  --deck-critical: #9e2f3c;
+}
+
+html.dark[data-palette='emerald'] {
+  --deck-text: #f0f6f4;
+  --deck-panel: #11352c;
+  --deck-border: #3d5752;
+  --deck-accent: #87e7bf;
+  --deck-secondary: #b2ccd9;
+  --deck-success: #9cd7aa;
+  --deck-warning: #f3c878;
+  --deck-critical: #ff9e9a;
+}
+
+html {
+  --deck-background: var(--deck-light);
+  --deck-tint: color-mix(in srgb, var(--deck-accent) 12%, var(--deck-background));
+  --deck-on-accent: var(--deck-background);
+  --deck-contrast: var(--deck-dark);
+}
+
+html.dark {
+  --deck-background: var(--deck-dark);
+  --deck-contrast: var(--deck-light);
+}
+
+/* Leave Slidev's native canvas and typography intact for the default palette. */
+html[data-palette]:not([data-palette='default']) .slidev-layout {
   background-color: var(--deck-background);
   color: var(--deck-text);
 }
 
-:is([data-palette='catppuccin'], [data-palette='nord'], [data-palette='gruvbox'], [data-palette='rose-pine'], [data-palette='solarized']) .deck-accent-text {
-  color: var(--deck-accent);
-}
+.slidev-layout .deck-accent-text { color: var(--deck-accent); }
+.slidev-layout .deck-secondary-text { color: var(--deck-secondary); }
+.slidev-layout .deck-success { color: var(--deck-success); }
+.slidev-layout .deck-warning { color: var(--deck-warning); }
+.slidev-layout .deck-critical { color: var(--deck-critical); }
+.slidev-layout .deck-highlight-icon { background-color: var(--deck-secondary); }
 
-:is([data-palette='catppuccin'], [data-palette='nord'], [data-palette='gruvbox'], [data-palette='rose-pine'], [data-palette='solarized']) .deck-accent-block {
+.slidev-layout .deck-accent-block {
   background-color: var(--deck-accent);
   color: var(--deck-on-accent);
 }
 
-:is([data-palette='catppuccin'], [data-palette='nord'], [data-palette='gruvbox'], [data-palette='rose-pine'], [data-palette='solarized']) .deck-panel {
+.slidev-layout .deck-panel {
   background-color: var(--deck-panel);
   color: var(--deck-text);
 }
 
-:is([data-palette='catppuccin'], [data-palette='nord'], [data-palette='gruvbox'], [data-palette='rose-pine'], [data-palette='solarized']) .deck-highlight-icon {
-  background-color: var(--deck-secondary);
+.slidev-layout .deck-tint {
+  background-color: var(--deck-tint);
+  color: var(--deck-text);
 }
 
-:is([data-palette='catppuccin'], [data-palette='nord'], [data-palette='gruvbox'], [data-palette='rose-pine'], [data-palette='solarized']) .slidev-layout :is(th, td) {
+.slidev-layout :is(th, td) {
   border-color: var(--deck-border);
+}
+
+/* Share the opposite surface between the cover and a key takeaway. */
+html .slidev-layout.cover.deck-cover,
+.slidev-layout .deck-contrast {
+  background-color: var(--deck-contrast);
+  color: var(--deck-background);
+}
+
+.slidev-layout.cover.deck-cover h1 {
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.slidev-layout.cover.deck-cover h1 + p {
+  margin-top: 1rem;
+  opacity: 0.85;
+}
+
+/* Keep introductory text readable without affecting click visibility. */
+.slidev-layout:not(.cover) h1 + p {
+  opacity: 0.8;
+}
+
+.slidev-layout.deck-short-code {
+  --slidev-code-font-size: 17px;
+  --slidev-code-line-height: 26px;
+  --slidev-code-padding: 1.25rem;
+  --slidev-code-margin: 2rem 0;
 }

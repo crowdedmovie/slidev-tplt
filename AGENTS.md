@@ -184,4 +184,4 @@ Utiliser Barlow pour les titres et IBM Plex Sans pour le texte courant et les ch
 
 Préserver les identifiants et valeurs `dragPos` existants lors de toute modification sans rapport avec leur position : ils peuvent avoir été réglés manuellement. Déplacer un diagramme complet comme un objet unique lorsque pertinent. Distinguer compilation, test interactif et appréciation visuelle dans les comptes rendus.
 
-La priorité actuelle est un catalogue de fonctionnalités fiable et réutilisable. La direction graphique et le choix d’un ou plusieurs thèmes seront définis avec le mainteneur après cette phase.
+Le catalogue fournit des exemples adaptables. Choisir la composition selon le message et le public, en respectant le plan validé. Les palettes, les conventions graphiques et les commandes d’export sont décrites dans le [README](README.md). Pour une livraison PDF, vérifier le fichier exporté et les étapes attendues en plus du rendu web.

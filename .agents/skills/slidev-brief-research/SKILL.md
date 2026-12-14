@@ -10,7 +10,7 @@ Pars de la demande, des réponses déjà données et des documents fournis. Si u
 
 ## 1. Confirmer le cadrage
 
-- Relève le sujet, l’objectif ou le message à retenir, le public et son niveau, la durée de l’exposé, le format et les contraintes qui changent le contenu ou la recherche. Distingue la durée de l’exposé de celle des questions quand elles sont prévues. Reprends les décisions déjà données par l’utilisateur.
+- Relève le sujet, l’objectif ou le message à retenir, le public et son niveau, la durée de l’exposé, le mode de diffusion (oral, PDF autonome ou les deux) et les contraintes qui changent le contenu ou la recherche. Distingue la durée de l’exposé de celle des questions quand elles sont prévues. Reprends les décisions déjà données par l’utilisateur.
 - Lis les documents accessibles et repère ce qu’ils permettent d’établir. Si un document est indispensable et inaccessible, signale-le. Si son rôle est ambigu et change le cadrage, demande comment l’utiliser.
 - Détermine quelles informations manquantes auraient un effet sur le contenu, le périmètre, la recherche ou le rythme. Regroupe les questions utiles dans un seul échange et propose des options si elles facilitent la réponse. Une durée non précisée, par exemple, mérite une question quand elle doit guider le plan.
 - Présente brièvement le cadrage et les questions de recherche. Attends la réponse sur les points nécessaires et la confirmation du cadrage proposé avant de lancer la recherche externe, de créer le brief ou de le mettre à jour. Passe directement à la recherche si l’utilisateur a déjà confirmé ces décisions. S’il indique qu’une information reste inconnue ou te délègue le choix, avance et consigne le point ouvert ou l’hypothèse. Les détails facultatifs peuvent rester ouverts.
