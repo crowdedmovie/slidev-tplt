@@ -9,27 +9,53 @@ htmlAttrs:
 title: Catalogue Slidev
 info: Exemples réutilisables pour créer une présentation.
 transition: fade
+layout: cover
+class: deck-cover
+hideInToc: true
 drawings:
   persist: true
 ---
 
+<div class="flex items-center justify-between gap-10">
+<div>
+
 # Catalogue Slidev
 
-Des exemples à essayer, adapter et combiner selon le sujet.
+Animations, diagrammes et code interactif
 
-Flèches du clavier : clic suivant / précédent · O : vue d’ensemble
+</div>
+<svg aria-hidden="true" viewBox="0 0 300 260" class="w-80 shrink-0" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round">
+  <g transform="rotate(-12 150 130)">
+    <path d="M22 84v117q0 10 10 10h206" opacity=".3" />
+    <path d="M40 65v117q0 10 10 10h206" opacity=".6" />
+    <rect x="58" y="46" width="216" height="127" rx="10" />
+    <path d="M148 86l43 24-43 24z" fill="currentColor" />
+  </g>
+</svg>
+</div>
 
 <!--
-Ce catalogue est une boîte à outils. Une présentation finale n'a pas besoin d'utiliser toutes ces fonctionnalités.
+- Un besoin de présentation → un exemple à adapter
+- Passage au sommaire → choisir une démonstration
 -->
 
 ---
 layout: default
+hideInToc: true
 ---
 
-# Sommaire
+# Explorer le catalogue
 
-<Toc columns="3" class="text-sm" />
+<div class="mb-6">Explorez les exemples de mise en page, d’animation et de code. Les sources sont dans <code>catalogue.md</code>.</div>
+
+<Toc columns="3" start="3" class="text-sm" />
+
+<div class="mt-6 text-sm opacity-80">← → Étape précédente ou suivante · O Vue d’ensemble · D Mode clair ou sombre</div>
+
+<!--
+- Parcours libre → liens directs vers les exemples
+- Démonstration pas à pas → flèches du clavier
+-->
 
 ---
 layout: default

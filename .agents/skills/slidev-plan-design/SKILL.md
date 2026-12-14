@@ -17,9 +17,14 @@ disable-model-invocation: true
 
 ## 2. Concevoir la mise en scène et le rythme
 
-Organise le déroulé autour du message à retenir. Choisis le nombre de slides et répartis le temps en comptant les étapes à l’écran, les démonstrations et les questions prévues. Pour chaque slide, consigne les éléments suivants.
+Organise le déroulé autour du message à retenir. Choisis le nombre de slides et répartis le temps en comptant les étapes à l’écran, les démonstrations et les questions prévues. Conçois une [ouverture adaptée au public](../../../README.md#ouvrir-la-présentation). Sur la couverture contrastée, donne la priorité au titre. Garde uniquement les mentions utiles et confirmées (auteur, établissement, cursus…), un sous-titre bref ou un visuel si cela éclaire le sujet. Réserve les chiffres de cadrage, les détails et le déroulé pour la suite.
+
+Choisis comment orienter le public selon la durée et la complexité. Regroupe le fil conducteur et le contexte quand ils tiennent en quelques lignes. Si le parcours mérite sa propre slide, annonce les grandes étapes puis présente le contexte séparément. Si la suite est évidente, entre directement dans le sujet. Le titre « Sommaire » et la liste exhaustive des slides sont facultatifs.
+
+Pour chaque slide, consigne les éléments suivants.
 
 - Le titre provisoire, le rôle dans le déroulé, le message principal, le temps prévu et les preuves ou exemples avec leurs sources.
+- Ce qui doit attirer le regard en premier et comment le faire ressortir. Réserve les cartes aux éléments qui gagnent à être groupés. Avant de remplir une slide de cartes, envisage du texte libre, une comparaison ou une représentation de la relation entre les idées.
 - La composition visuelle et les ressources à réutiliser, créer, obtenir ou vérifier. Précise ce qui reste à l’oral ou passe en annexe si cela aide à tenir la durée.
 - Ce qui est visible à l’arrivée. Pour une slide interactive, indique dans l’ordre l’action et le résultat de chaque clic, les effets qui se déclenchent ensemble et les éléments qui restent visibles ou disparaissent. Associe chaque effet à un moment de l’oral et nomme le mécanisme Slidev envisagé. Par exemple, le dernier élément d’une comparaison apparaît avec `v-click` et une annotation `v-mark` regroupe au même clic les éléments que le public vient de découvrir.
 - La règle de transition entre les slides et les exceptions utiles. Définis une transition par défaut si elle suffit à la plupart des enchaînements.

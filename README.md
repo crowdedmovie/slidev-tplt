@@ -20,6 +20,12 @@ Ouvrir l’adresse indiquée dans le terminal. `npm run build` produit le site s
 3. Appeler [`$slidev-plan-design`](.agents/skills/slidev-plan-design/SKILL.md) avec le brief pour préparer le déroulé, le rendu, les séquences de clics et les transitions dans `presentation-plan.md`.
 4. Appeler [`$slidev-build-verify`](.agents/skills/slidev-build-verify/SKILL.md) avec le plan pour réaliser les slides, rédiger les notes d’oral et vérifier la compilation, le rendu et les interactions.
 
+## Ouvrir la présentation
+
+Dans le frontmatter de la première slide, utilise `layout: cover` et `class: deck-cover` pour afficher le fond opposé de la palette. La touche **D** conserve ce contraste avec la suite. Ajoute `hideInToc: true` pour exclure la couverture du sommaire. Un simple titre Markdown suffit. L’illustration du [catalogue](catalogue.md) est facultative.
+
+Garde les mentions utiles au public et reporte les détails après le titre. La deuxième slide du catalogue combine une introduction courte et un sommaire cliquable. Pour un exposé en plusieurs parties, annonce les grandes étapes puis développe le contexte sur une slide distincte si nécessaire. Pour une intervention courte, on peut entrer directement dans le sujet.
+
 ## Palette de couleurs
 
 Pour changer de palette, règle `htmlAttrs.data-palette` dans le frontmatter initial du fichier ouvert dans Slidev. Pour une présentation en cours, il s’agit par défaut de `slides.md`. La touche **D** et le bouton soleil/lune de Slidev basculent entre les modes. Les couleurs sont définies dans `styles/index.css`.
