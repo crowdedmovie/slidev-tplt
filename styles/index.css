@@ -57,104 +57,156 @@ html.dark[data-palette='catppuccin'] {
   --deck-critical: #f38ba8;
 }
 
-/* Nord Snow Storm and Polar Night: https://www.nordtheme.com/docs/colors-and-palettes/ */
-html[data-palette='nord'] {
-  --deck-light: #eceff4;
-  --deck-dark: #2e3440;
-  --deck-text: #2e3440;
-  --deck-panel: #e5e9f0;
-  --deck-border: #d8dee9;
-  --deck-accent: #305c89;
-  --deck-secondary: #704e79;
-  --deck-success: #356439;
-  --deck-warning: #854e13;
-  --deck-critical: #a33244;
+/* Custom palettes adapted from the maintainer's color references.
+   Emerald is an original alternative to Moss Light. */
+/* Snow Country */
+html[data-palette='snow-country'] {
+  --deck-light: #d6dadf;
+  --deck-dark: #252a32;
+  --deck-text: #252a32;
+  --deck-panel: #cdd1d7;
+  --deck-border: #adb2b7;
+  --deck-accent: #4d535d;
+  --deck-secondary: #252a32;
+  --deck-success: #2c5c3e;
+  --deck-warning: #754910;
+  --deck-critical: #962c39;
 }
 
-html.dark[data-palette='nord'] {
-  --deck-text: #eceff4;
-  --deck-panel: #3b4252;
-  --deck-border: #4c566a;
-  --deck-accent: #96d6e5;
-  --deck-secondary: #e1b9dd;
-  --deck-success: #b5d89d;
-  --deck-warning: #ebcb8b;
-  --deck-critical: #ff9caa;
+html.dark[data-palette='snow-country'] {
+  --deck-text: #d6dadf;
+  --deck-panel: #30353d;
+  --deck-border: #4e525a;
+  --deck-accent: #c7cdd4;
+  --deck-secondary: #a5abb4;
+  --deck-success: #9cd7aa;
+  --deck-warning: #f3c878;
+  --deck-critical: #ff9e9a;
 }
 
-/* Gruvbox Light and Dark: https://github.com/morhetz/gruvbox */
-html[data-palette='gruvbox'] {
-  --deck-light: #fbf1c7;
-  --deck-dark: #282828;
-  --deck-text: #3c3836;
-  --deck-panel: #ebdbb2;
-  --deck-border: #bdae93;
-  --deck-accent: #983403;
-  --deck-secondary: #675e00;
-  --deck-success: #496017;
-  --deck-warning: #815300;
-  --deck-critical: #a3231b;
+/* Tottori Dunes */
+html[data-palette='tottori-dunes'] {
+  --deck-light: #f2ede4;
+  --deck-dark: #1a2b4a;
+  --deck-text: #1a2b4a;
+  --deck-panel: #ede4d8;
+  --deck-border: #c0c0c1;
+  --deck-accent: #7f5630;
+  --deck-secondary: #466082;
+  --deck-success: #306443;
+  --deck-warning: #845212;
+  --deck-critical: #a02f3d;
 }
 
-html.dark[data-palette='gruvbox'] {
-  --deck-text: #ebdbb2;
-  --deck-panel: #3c3836;
-  --deck-border: #665c54;
-  --deck-accent: #ff9c49;
-  --deck-secondary: #d5c4a1;
-  --deck-success: #b8d849;
-  --deck-warning: #fabd2f;
-  --deck-critical: #ff9281;
+html.dark[data-palette='tottori-dunes'] {
+  --deck-text: #f2ede4;
+  --deck-panel: #26334d;
+  --deck-border: #4c586d;
+  --deck-accent: #cca371;
+  --deck-secondary: #b2b4af;
+  --deck-success: #9cd7aa;
+  --deck-warning: #f3c878;
+  --deck-critical: #ff9e9a;
 }
 
-/* Rose Pine Dawn and main: https://rosepinetheme.com/palette/ */
-html[data-palette='rose-pine'] {
-  --deck-light: #faf4ed;
-  --deck-dark: #191724;
-  --deck-text: #575279;
-  --deck-panel: #fffaf3;
-  --deck-border: #dfdad9;
-  --deck-accent: #28617a;
-  --deck-secondary: #86446c;
-  --deck-success: #346951;
-  --deck-warning: #8b5018;
-  --deck-critical: #a63756;
+/* Low Tide */
+html[data-palette='low-tide'] {
+  --deck-light: #c8d5c7;
+  --deck-dark: #0a1a24;
+  --deck-text: #173c4a;
+  --deck-panel: #becec2;
+  --deck-border: #9fb2aa;
+  --deck-accent: #2c545a;
+  --deck-secondary: #173c4a;
+  --deck-success: #2a573a;
+  --deck-warning: #6e440f;
+  --deck-critical: #8d2936;
 }
 
-html.dark[data-palette='rose-pine'] {
-  --deck-text: #e0def4;
-  --deck-panel: #1f1d2e;
-  --deck-border: #403d52;
-  --deck-accent: #9ccfd8;
-  --deck-secondary: #c4a7e7;
-  --deck-success: #9cd6be;
-  --deck-warning: #f6c177;
-  --deck-critical: #eb8ba3;
+html.dark[data-palette='low-tide'] {
+  --deck-text: #c8d5c7;
+  --deck-panel: #13252e;
+  --deck-border: #364549;
+  --deck-accent: #86b1ac;
+  --deck-secondary: #c8d5c7;
+  --deck-success: #9cd7aa;
+  --deck-warning: #f3c878;
+  --deck-critical: #ff9e9a;
 }
 
-/* Solarized Light and Dark: https://ethanschoonover.com/solarized/ */
-html[data-palette='solarized'] {
-  --deck-light: #fdf6e3;
-  --deck-dark: #002b36;
-  --deck-text: #50646b;
-  --deck-panel: #eee8d5;
-  --deck-border: #93a1a1;
-  --deck-accent: #006565;
-  --deck-secondary: #50549b;
-  --deck-success: #48620a;
-  --deck-warning: #865509;
-  --deck-critical: #b22c3e;
+/* Cedar Smoke */
+html[data-palette='cedar-smoke'] {
+  --deck-light: #cfc6ba;
+  --deck-dark: #1e1a17;
+  --deck-text: #1e1a17;
+  --deck-panel: #c8bfb3;
+  --deck-border: #a69e95;
+  --deck-accent: #4f463d;
+  --deck-secondary: #3a312a;
+  --deck-success: #264f35;
+  --deck-warning: #643e0e;
+  --deck-critical: #822631;
 }
 
-html.dark[data-palette='solarized'] {
-  --deck-text: #9caaaa;
-  --deck-panel: #073642;
-  --deck-border: #586e75;
-  --deck-accent: #5fd4c8;
-  --deck-secondary: #adb5ff;
-  --deck-success: #b7ce65;
-  --deck-warning: #f4c463;
-  --deck-critical: #ff9090;
+html.dark[data-palette='cedar-smoke'] {
+  --deck-text: #cfc6ba;
+  --deck-panel: #2a2622;
+  --deck-border: #47423c;
+  --deck-accent: #cfc6ba;
+  --deck-secondary: #a4988c;
+  --deck-success: #9cd7aa;
+  --deck-warning: #f3c878;
+  --deck-critical: #ff9e9a;
+}
+
+/* Harbor Dawn */
+html[data-palette='harbor-dawn'] {
+  --deck-light: #f6ece9;
+  --deck-dark: #0f1a30;
+  --deck-text: #263953;
+  --deck-panel: #f1e5e2;
+  --deck-border: #c6c3c7;
+  --deck-accent: #745858;
+  --deck-secondary: #595f71;
+  --deck-success: #306443;
+  --deck-warning: #845212;
+  --deck-critical: #a02f3d;
+}
+
+html.dark[data-palette='harbor-dawn'] {
+  --deck-text: #f6ece9;
+  --deck-panel: #1d2438;
+  --deck-border: #444a5b;
+  --deck-accent: #d9ab9e;
+  --deck-secondary: #b48c8b;
+  --deck-success: #9cd7aa;
+  --deck-warning: #f3c878;
+  --deck-critical: #ff9e9a;
+}
+
+/* Emerald */
+html[data-palette='emerald'] {
+  --deck-light: #f0f6f4;
+  --deck-dark: #082821;
+  --deck-text: #153d34;
+  --deck-panel: #dfece8;
+  --deck-border: #becbc8;
+  --deck-accent: #00694e;
+  --deck-secondary: #375a68;
+  --deck-success: #2f6141;
+  --deck-warning: #7c4d11;
+  --deck-critical: #9e2f3c;
+}
+
+html.dark[data-palette='emerald'] {
+  --deck-text: #f0f6f4;
+  --deck-panel: #11352c;
+  --deck-border: #3d5752;
+  --deck-accent: #87e7bf;
+  --deck-secondary: #b2ccd9;
+  --deck-success: #9cd7aa;
+  --deck-warning: #f3c878;
+  --deck-critical: #ff9e9a;
 }
 
 html {

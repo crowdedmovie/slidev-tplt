@@ -28,20 +28,31 @@ Garde les mentions utiles au public et reporte les détails après le titre. La 
 
 ## Palette de couleurs
 
-Pour changer de palette, règle `htmlAttrs.data-palette` dans le frontmatter initial du fichier ouvert dans Slidev. Pour une présentation en cours, il s’agit par défaut de `slides.md`. La touche **D** et le bouton soleil/lune de Slidev basculent entre les modes. Les couleurs sont définies dans `styles/index.css`.
+Dans le premier bloc YAML de [slides.md](slides.md), remplace la valeur de `data-palette` en conservant `theme: default`. Si tu lances directement [catalogue.md](catalogue.md), modifie ce fichier à la place.
 
-| Valeur | Clair | Sombre |
-| --- | --- | --- |
-| `default` | Slidev clair | Slidev sombre |
-| `catppuccin` | Latte | Mocha |
-| `nord` | Snow Storm | Polar Night |
-| `gruvbox` | Gruvbox Light | Gruvbox Dark |
-| `rose-pine` | Dawn | Rosé Pine |
-| `solarized` | Solarized Light | Solarized Dark |
+```yaml
+htmlAttrs:
+  data-palette: emerald
+```
+
+La palette sélectionnée à l’origine est **Catppuccin**. Chaque palette possède un mode clair et un mode sombre. Utilise la touche **D** ou le bouton soleil/lune dans Slidev pour basculer entre les deux.
+
+| Palette | Valeur de `data-palette` | Mode clair | Mode sombre |
+| --- | --- | --- | --- |
+| Slidev | `default` | Blanc | Anthracite |
+| Catppuccin | `catppuccin` | Latte | Mocha |
+| Snow Country | `snow-country` | Gris perle | Gris graphite |
+| Tottori Dunes | `tottori-dunes` | Crème et ocre | Bleu marine et sable |
+| Low Tide | `low-tide` | Vert d’eau et pétrole | Bleu profond et vert d’eau |
+| Cedar Smoke | `cedar-smoke` | Lin et brun | Brun et beige |
+| Harbor Dawn | `harbor-dawn` | Rose pâle et vieux rose | Bleu nuit et rose poudré |
+| Emerald | `emerald` | Blanc légèrement vert et émeraude | Vert profond et menthe |
+
+Pour mettre à jour une ancienne présentation, remplace `nord` par `snow-country`, `gruvbox` par `cedar-smoke`, `rose-pine` par `harbor-dawn` et `solarized` par `low-tide` ou `tottori-dunes`. Les anciens identifiants ne sont plus pris en charge.
 
 ### Rôles des couleurs
 
-Les six palettes proposent les mêmes classes en clair et en sombre. La slide [« Quel atelier dédoubler ? »](catalogue.md#quel-atelier-dédoubler-) montre comment passer d’un tableau à une valeur clé puis à une décision. Choisis les rôles utiles au message.
+Les huit palettes proposent les mêmes classes en clair et en sombre. La slide [« Quel atelier dédoubler ? »](catalogue.md#quel-atelier-dédoubler-) montre comment passer d’un tableau à une valeur clé puis à une décision. Choisis les rôles utiles au message.
 
 | Classe | Usage |
 | --- | --- |
@@ -115,7 +126,7 @@ Le lockfile testé installe Slidev 52.20.1 et le thème default 0.25.0. `npm ci`
 
 ## État du projet
 
-Le travail commence par un catalogue technique de fonctionnalités, puis une exploration visuelle avec le mainteneur. Le thème par défaut actuel est provisoire : le nombre de thèmes, leurs couleurs, formes et typographies restent à définir. Voir [BACKLOG.md](BACKLOG.md) pour les travaux restants.
+Voir [BACKLOG.md](BACKLOG.md) pour les travaux restants.
 
 Le dépôt est destiné à être cloné, sans publication de paquet ni procédure de release définie à ce stade. Les builds sont locaux ; aucune mise en ligne ou CI n’est configurée. Les conventions de branches, de vérification et de livraison figurent dans [AGENTS.md](AGENTS.md).
 
