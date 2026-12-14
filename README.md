@@ -60,11 +60,26 @@ Le template utilise [Barlow](https://tribby.com/fonts/barlow/) pour les titres e
 
 ## Catalogue de départ
 
-Les 24 exemples restent disponibles dans [`catalogue.md`](catalogue.md) après le remplacement de `slides.md`. Lance `npm run dev -- catalogue.md` depuis la racine pour les consulter. Le sommaire et la vue d’ensemble donnent accès aux exemples de révélations, transitions, annotations, objets déplaçables, diagrammes, code et autres fonctionnalités. Le style sert de point de départ.
+Les 28 slides restent disponibles dans [`catalogue.md`](catalogue.md) après le remplacement de `slides.md`. Lance `npm run dev -- catalogue.md` depuis la racine pour les consulter. Le sommaire et la vue d’ensemble donnent accès aux exemples de révélations, transitions, annotations, objets déplaçables, diagrammes, code et autres fonctionnalités. Le style sert de point de départ.
 
 La compilation ne garantit pas les interactions ni le rendu visuel. Les View Transitions sont expérimentales et dépendent du navigateur ; le Runner Monaco prend en charge JavaScript et TypeScript par défaut.
 
 Pour les autres possibilités et leurs restrictions, voir la [documentation Slidev](https://sli.dev/features/) ; [Monaco Runner](https://sli.dev/features/monaco-run) exécute JavaScript et TypeScript par défaut. Les View Transitions dépendent du navigateur. Le build peut être volumineux avec Monaco et Mermaid.
+
+## Choisir une composition
+
+Pars de ce que le public doit comprendre. Les exemples du [catalogue](catalogue.md) se combinent ou se simplifient selon le sujet.
+
+| Besoin | Exemple | À adapter |
+| --- | --- | --- |
+| Expliquer un mécanisme | 22 · Lire le relief | Texte libre et illustration SVG dans `two-cols`. Rapprocher les légendes de ce qu’elles décrivent. |
+| Justifier une décision | 23 · Quel atelier dédoubler ? | Tableau, valeur isolée et conclusion contrastée. |
+| Donner une proportion | 24 · Le retour des lecteurs | Chiffre dominant et grille de points. Garder le pourcentage, le nombre de points pleins et le total cohérents. |
+| Situer des jalons | 25 · Du manuscrit à la librairie | Frise ordonnée. Les intervalles sont réguliers ici. Préciser si l’espacement ne représente pas une durée. |
+| Comparer des valeurs | 26 · Quel trajet gagne le plus de temps ? | [ComparisonBars](components/ComparisonBars.vue) prend des lignes `{ label, before, after }` avec des valeurs positives ou nulles et une unité commune. L’échelle part de zéro. |
+| Montrer une transformation | 27 · Simplifier une consigne | Texte initial, explication puis résultat en deux clics. |
+
+Les cartes conviennent pour des éléments indépendants qu’on veut parcourir séparément. Si tous les blocs se ressemblent, vérifier si leur position, l’espace ou un lien visuel suffisent à montrer leur relation.
 
 ## Icônes
 

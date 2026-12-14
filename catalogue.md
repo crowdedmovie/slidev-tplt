@@ -350,19 +350,41 @@ Le composant Vue est un exemple de démonstration interactive. Adapter ou retire
 
 ---
 layout: two-cols
+layoutClass: items-center gap-10
 ---
 
-# Composer une slide
+# Lire le relief
 
-Le layout `two-cols` garde le texte dans le flux normal.
+<div class="mt-8 text-2xl leading-relaxed">
+Une courbe de niveau relie les points de même altitude.
+</div>
 
-- Une idée principale
-- Un exemple associé
-- Une mise en page simple
+<div class="mt-6 text-xl leading-relaxed">
+À gauche du sommet, les courbes se resserrent. On monte de 100 mètres sur une distance plus courte.
+</div>
+
+<div class="deck-accent-text mt-6 text-xl font-semibold">La pente y est plus forte.</div>
 
 ::right::
 
-<div class="mt-24 rounded border p-6">Un visuel ou un exemple prend place dans la deuxième colonne.</div>
+<svg viewBox="0 0 420 340" role="img" aria-label="Colline vue du dessus. Les courbes de 100, 200 et 300 mètres sont plus rapprochées à gauche." class="w-full">
+  <g stroke="var(--deck-accent)" stroke-width="2" fill="var(--deck-accent)" fill-opacity=".09">
+    <path d="M22 170C22 67 92 16 172 32S264 92 340 103S422 258 319 289S199 274 113 296S22 227 22 170Z" />
+    <path d="M44 170C44 93 98 52 162 65S228 115 289 128S341 237 273 252S199 234 125 259S44 208 44 170Z" />
+    <path d="M66 170C66 118 103 89 148 101S185 134 222 153S246 222 195 213S155 220 119 224S66 202 66 170Z" />
+  </g>
+  <path d="M113 172l10-17 10 17Z" fill="currentColor" />
+  <g fill="currentColor" font-weight="600">
+    <text style="font-size: 16px" x="146" y="179">300 m</text>
+    <text style="font-size: 16px" x="250" y="187">200 m</text>
+    <text style="font-size: 16px" x="336" y="195">100 m</text>
+  </g>
+</svg>
+
+<!--
+- Même dénivelé entre deux courbes → comparer les espacements
+- Sommet → côté gauche plus raide, côté droit plus doux
+-->
 
 ---
 layout: default
@@ -396,6 +418,113 @@ layout: default
 - Même capacité → trois situations distinctes, lisibles aussi sans couleur
 - Céramique · 48 demandes − 30 places → 18 en attente
 - Une session supplémentaire → toute la demande couverte
+-->
+
+---
+layout: default
+---
+
+# Le retour des lecteurs
+
+<div class="mt-12 grid grid-cols-2 items-center gap-12">
+  <div>
+    <strong class="deck-accent-text text-[7rem] leading-none tracking-tight">75 %</strong>
+    <div class="mt-5 text-3xl leading-tight">des lecteurs sont revenus dans le mois.</div>
+  </div>
+  <figure class="m-0">
+    <div class="grid grid-cols-8 gap-3" aria-hidden="true">
+      <span v-for="i in 40" :key="i" class="aspect-square rounded-full border-2 border-current deck-accent-text" :class="{ 'bg-current': i <= 30 }" />
+    </div>
+    <figcaption class="mt-4 text-base">30 retours sur 40 premières visites</figcaption>
+  </figure>
+</div>
+
+<div class="mt-10 text-sm">Bibliothèque de quartier · Cohorte fictive de mars</div>
+
+<!--
+- Trois lecteurs sur quatre → retour dans les 30 jours
+- Un cercle par personne → dix sans nouvelle visite sur la période
+-->
+
+---
+layout: default
+---
+
+# Du manuscrit à la librairie
+
+<div class="deck-secondary-text font-medium">Calendrier éditorial · Exemple sur quatre mois</div>
+
+<ol class="mt-20 grid grid-cols-4 !list-none p-0">
+  <li v-for="step in [
+    ['Mars', 'Sélection', 'Retenir le manuscrit et signer le contrat.'],
+    ['Avril', 'Révision', 'Valider les corrections avec l’auteur.'],
+    ['Mai', 'Impression', 'Approuver les épreuves avant le tirage.'],
+    ['Juin', 'Parution', 'Livrer les ouvrages aux libraires.']
+  ]" :key="step[0]" class="!m-0 !p-0 !list-none [&:last-child_.connector]:hidden">
+    <div class="deck-accent-text text-xl font-semibold">{{ step[0] }}</div>
+    <div class="my-5 flex items-center deck-accent-text" aria-hidden="true">
+      <span class="h-4 w-4 rounded-full bg-current" />
+      <span class="connector h-0.5 flex-1 bg-current" />
+    </div>
+    <div class="text-2xl font-bold">{{ step[1] }}</div>
+    <div class="mt-3 pr-6 text-lg leading-snug">{{ step[2] }}</div>
+  </li>
+</ol>
+
+<!--
+- Un jalon par mois → ordre des validations
+- Mai → dernier contrôle avant impression
+- Juin → mise en vente
+-->
+
+---
+layout: default
+---
+
+# Quel trajet gagne le plus de temps ?
+
+<div class="deck-secondary-text font-medium">Temps de parcours avant et après le réaménagement · Données fictives</div>
+
+<ComparisonBars
+  class="mt-10"
+  :rows="[
+    { label: 'Gare', before: 30, after: 18 },
+    { label: 'Campus', before: 24, after: 20 },
+    { label: 'Marché', before: 15, after: 13 },
+  ]"
+  unit="min"
+/>
+
+<div class="mt-8 text-2xl">Vers la gare, le trajet raccourcit de <strong class="deck-accent-text">12 minutes</strong>.</div>
+
+<!--
+- Même point de départ → trois destinations
+- Gare · 30 → 18 min, gain maximal
+- Campus et marché → gains plus modestes
+-->
+
+---
+layout: default
+---
+
+# Simplifier une consigne
+
+<div class="mt-10 text-xl">« Il est demandé aux participants de bien vouloir procéder à la transmission de leur dossier avant le vendredi 12 juin. »</div>
+
+<div v-click class="my-9 flex items-center gap-4 deck-secondary-text font-medium">
+  <carbon-arrow-down class="text-3xl" aria-hidden="true" />
+  Commencer par le geste attendu, puis préciser l’échéance.
+</div>
+
+<div v-click class="text-4xl leading-tight font-semibold">
+  Envoyez votre dossier<br>
+  <span class="deck-accent-text">avant le vendredi 12 juin.</span>
+</div>
+
+<!--
+- Première lecture → chercher l’action
+- [click] Verbe direct → conserver l’échéance
+- [click] Nouvelle version → même information, lecture plus rapide
 -->
 
 ---
