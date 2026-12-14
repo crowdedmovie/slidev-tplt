@@ -1,17 +1,19 @@
 # slidev-tplt
 
+![Markdown](https://img.shields.io/badge/Markdown-222222) ![Vue](https://img.shields.io/badge/Vue-35495e) ![Node.js 24](https://img.shields.io/badge/Node.js-24-43853d)
+
 Base réutilisable pour créer des présentations [Slidev](https://sli.dev/). Le fichier `slides.md` est l’entrée du diaporama. Il affiche le [catalogue d’exemples](catalogue.md) au départ et peut être remplacé pour chaque sujet.
 
 ## Démarrage
 
-Installer Node.js et npm, puis :
+Utilise Node.js 24 et npm depuis la racine du clone.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Ouvrir l’adresse indiquée dans le terminal. `npm run build` produit le site statique dans `dist/`. `npm run export` lance l’export PDF : il nécessite les dépendances de navigateur de Slidev/Playwright ; installer `playwright-chromium` est nécessaire pour la commande CLI ; cet export reste à vérifier sur votre machine. Le mode présentateur est accessible par `/presenter/`, la vue d’ensemble par `/overview/`.
+Ouvre l’adresse affichée dans le terminal. La vue d’ensemble est accessible avec **O** ou via `/overview/`. Pour les notes et le suivi des clics, ouvre `/presenter/`. La commande `npm run build` produit le site statique dans `dist/`.
 
 ## Nouvelle présentation
 
@@ -21,6 +23,8 @@ Ouvrir l’adresse indiquée dans le terminal. `npm run build` produit le site s
 4. Appeler [`$slidev-build-verify`](.agents/skills/slidev-build-verify/SKILL.md) avec le plan pour réaliser les slides, rédiger les notes d’oral et vérifier la compilation, le rendu et les interactions.
 
 ## Ouvrir la présentation
+
+Pour remplacer le catalogue dans `slides.md`, retire `hide: true` et le bloc qui importe `src: ./catalogue.md`. Adapte `title` et `info` à ton sujet.
 
 Dans le frontmatter de la première slide, utilise `layout: cover` et `class: deck-cover` pour afficher le fond opposé de la palette. La touche **D** conserve ce contraste avec la suite. Ajoute `hideInToc: true` pour exclure la couverture du sommaire. Un simple titre Markdown suffit. L’illustration du [catalogue](catalogue.md) est facultative.
 
@@ -73,13 +77,11 @@ Le template utilise [Barlow](https://tribby.com/fonts/barlow/) pour les titres e
 
 Les 28 slides restent disponibles dans [`catalogue.md`](catalogue.md) après le remplacement de `slides.md`. Lance `npm run dev -- catalogue.md` depuis la racine pour les consulter. Le sommaire et la vue d’ensemble donnent accès aux exemples de révélations, transitions, annotations, objets déplaçables, diagrammes, code et autres fonctionnalités. Le style sert de point de départ.
 
-La compilation ne garantit pas les interactions ni le rendu visuel. Les View Transitions sont expérimentales et dépendent du navigateur ; le Runner Monaco prend en charge JavaScript et TypeScript par défaut.
-
-Pour les autres possibilités et leurs restrictions, voir la [documentation Slidev](https://sli.dev/features/) ; [Monaco Runner](https://sli.dev/features/monaco-run) exécute JavaScript et TypeScript par défaut. Les View Transitions dépendent du navigateur. Le build peut être volumineux avec Monaco et Mermaid.
+Les [View Transitions](https://sli.dev/features/) dépendent du navigateur. [Monaco Runner](https://sli.dev/features/monaco-run) exécute JavaScript et TypeScript par défaut. Monaco et Mermaid peuvent générer des fichiers volumineux dans le build.
 
 ## Guider une démonstration
 
-Les slides 3 à 5 illustrent une révélation, un remplacement et un déplacement avec une billetterie fictive. Les slides 7 et 8 conservent une même valeur pendant le changement de point de vue. La slide 14 utilise `$clicks` et les styles Mermaid du frontmatter pour faire avancer le contour actif avec l’explication.
+Les slides 3 à 5 illustrent une révélation, un remplacement et un déplacement avec une billetterie fictive. Les slides 7 et 8 conservent une même valeur pendant le changement de point de vue. La slide 14 utilise `$clicks` et les styles définis dans le diagramme Mermaid pour faire avancer le contour actif avec l’explication.
 
 Pour les extraits courts, ajoute `class: deck-short-code` au frontmatter de la slide (17 px, interligne de 26 px). Les slides 18 et 19 montrent la surbrillance et Magic Move. Monaco utilise ses propres options. Reprends le bloc `editorOptions` et la référence `$frontmatter.editorOptions` de la slide 20.
 
@@ -118,18 +120,37 @@ La slide [« Choisir une icône »](catalogue.md#choisir-une-icône) montre les 
 
 En mode développement, double-cliquer un objet déplaçable pour le déplacer, le redimensionner ou le tourner. Les coordonnées sont stockées dans le frontmatter `dragPos` sous la forme `gauche,haut,largeur,hauteur,rotation`. Conserver ces valeurs et leurs identifiants lors des modifications sans rapport avec la position. Préférer le frontmatter aux coordonnées intégrées à la directive : [Slidev signale des limites de mise à jour de ces dernières](https://sli.dev/features/draggable.html). Garder les titres et paragraphes dans le flux normal ; encapsuler un diagramme complet dans un conteneur lorsque son déplacement global est utile.
 
-À vérifier manuellement : déplacer et redimensionner la carte et le diagramme, constater l’écriture de `dragPos`, recharger la page et vérifier la persistance ; contrôler aussi les interactions de tout composant placé dans un conteneur déplaçable. Les ajustements écrivent dans les sources : relire le diff avant commit.
-
-## Dépendances
-
-Le lockfile testé installe Slidev 52.20.1 et le thème default 0.25.0. `npm ci` a signalé 44 vulnérabilités dans l’ensemble des dépendances de développement ; `npm audit --omit=dev` n’en signale aucune. Examiner `npm audit` avant mise à jour ; ne pas appliquer aveuglément de correction majeure.
-
-## État du projet
-
-Voir [BACKLOG.md](BACKLOG.md) pour les travaux restants.
-
-Le dépôt est destiné à être cloné, sans publication de paquet ni procédure de release définie à ce stade. Les builds sont locaux ; aucune mise en ligne ou CI n’est configurée. Les conventions de branches, de vérification et de livraison figurent dans [AGENTS.md](AGENTS.md).
+Après un ajustement, recharge la page et vérifie le diff Git. Les nouvelles coordonnées sont écrites dans les sources. Pour un composant interactif, vérifie aussi que ses contrôles restent utilisables.
 
 ## Ajouter une image
 
 Placer une capture, par exemple `capture.png`, dans `public/images/` puis la référencer dans une slide : `![Description](/images/capture.png)`. La slide 16 du [catalogue](catalogue.md) montre une image locale et sa légende dans un même conteneur `<v-drag>` : remplacer le chemin de l’image et adapter son texte alternatif. La position du groupe est enregistrée dans `dragPos`. Le collage direct du presse-papiers dans une slide n’a pas été vérifié ; l’ajout d’un fichier et de sa référence est le parcours documenté.
+
+## Export PDF
+
+Après `npm ci`, installe les outils d’export si nécessaire. L’option `--no-save` garde Playwright hors des dépendances du template. Une nouvelle installation avec `npm ci` retire ce paquet.
+
+```sh
+npm install --no-save playwright-chromium
+npx playwright install chromium
+```
+
+Pour exporter `slides.md`, choisis la version adaptée au lecteur.
+
+```sh
+# État initial puis une page par clic
+npm run export -- --with-clicks --output presentation-etapes.pdf
+
+# Une page par slide, à la dernière étape
+npm run export -- --output presentation.pdf
+```
+
+Pour essayer le catalogue indépendamment de ta présentation, lance `npm run export -- catalogue.md --with-clicks --output catalogue-etapes.pdf`. Le catalogue actuel donne 46 pages avec les étapes et 28 sans. Ajoute `--dark` pour la variante sombre.
+
+Les étapes conservent les apparitions, remplacements et déplacements successifs. Les animations restent figées. Les manipulations libres du curseur Vue et de Monaco ne créent aucune page supplémentaire. Dans le PDF du catalogue, le sommaire est lisible, mais ses liens de navigation restent propres au diaporama web.
+
+Vérifie le PDF lui-même, en particulier les changements de surbrillance, les schémas et les éléments déplaçables. Un export compact peut masquer une étape indispensable à la compréhension.
+
+## Maintenance
+
+Le [backlog](BACKLOG.md) regroupe les vérifications restantes et les idées à étudier. Consulte [AGENTS.md](AGENTS.md) pour les conventions de travail. Le dépôt est destiné à être cloné, sans publication de paquet ni déploiement automatique.

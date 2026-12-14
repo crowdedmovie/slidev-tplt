@@ -273,20 +273,23 @@ Tester les outils de dessin en mode présentation et leur persistance, puis effa
 
 ---
 layout: default
-nodeStyles: |
-  .node rect { stroke: var(--deck-accent); }
-  .order rect { stroke-width: var(--order); }
-  .pay rect { stroke-width: var(--pay); }
-  .send rect { stroke-width: var(--send); }
 ---
 
 # Expliquer un diagramme progressivement
 
 Que devient une commande de billet ?
 
-<div class="mt-14 flex justify-center" :style="{ '--order': $clicks === 1 ? '4px' : '1px', '--pay': $clicks === 2 ? '4px' : '1px', '--send': $clicks === 3 ? '4px' : '1px' }">
+<div class="mt-14 flex justify-center" :style="{ '--order': $clicks === 1 ? '4px' : '1px', '--pay': $clicks === 2 ? '4px' : '1px', '--send': $clicks >= 3 ? '4px' : '1px' }">
 
-```mermaid {scale: 1.3, themeCSS: $frontmatter.nodeStyles}
+```mermaid {scale: 1.3}
+---
+config:
+  themeCSS: |
+    .node rect { stroke: var(--deck-accent); }
+    .order rect { stroke-width: var(--order); }
+    .pay rect { stroke-width: var(--pay); }
+    .send rect { stroke-width: var(--send); }
+---
 flowchart LR
   A[Réservation]:::order --> B[Paiement]:::pay --> C[Envoi du billet]:::send
 ```
@@ -670,8 +673,9 @@ layout: default
 - Mode présentateur : `/presenter/` et notes associées aux slides.
 - Vue d’ensemble : touche **O**.
 - Site statique : `npm run build`.
-- PDF : `npm run export` après installation du navigateur nécessaire.
+- PDF par étapes : `npm run export -- --with-clicks`.
 
 <!--
-Les notes sont visibles dans le mode présentateur, pas dans le contenu principal de la slide.
+- Notes → écran du présentateur
+- PDF compact → retirer --with-clicks
 -->
