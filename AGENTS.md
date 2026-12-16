@@ -180,6 +180,10 @@ Keep temporary task or branch notes in the thread, existing issue, or PR/MR. If 
 
 Ce dépôt est un template Slidev destiné à être cloné pour créer des présentations avec un agent. Les commandes et exemples figurent dans le README. Privilégier une architecture simple et les fonctionnalités natives de Slidev.
 
+The Git workflow above applies to template maintenance. Keep presentations created from the template, their source documents, notes and exports local. Do not push, open a PR or publish presentation material unless the user explicitly requests it.
+
+Keep the main point easy to spot. Show only what the audience needs to understand it at the agreed pace. Match technical depth to the confirmed brief. Leave supporting detail for the speaker or an appendix when appropriate, and keep standalone material understandable without narration.
+
 Sur les cartes et encadrés, les bandes, liserés et bordures d’accent décoratives sur un seul côté sont interdits, quelle que soit leur couleur. Utiliser un fond uni ou une bordure neutre régulière.
 
 Utiliser Barlow pour les titres et IBM Plex Sans pour le texte courant et les chiffres (tableaux, compteurs, valeurs), sauf demande explicite de l’utilisateur.
